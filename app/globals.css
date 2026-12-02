@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --forest-green: #174d38;
+  --solar-gold: #d9a928;
+  --off-white: #f7f8f5;
+  --charcoal: #202923;
+  --white: #ffffff;
+
+  --background: var(--off-white);
+  --foreground: var(--charcoal);
+  --font-body: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-code: var(--font-geist-mono), monospace;
+
+  --page-gutter: clamp(1.25rem, 4vw, 2rem);
+  --content-width: 72rem;
+  --reading-width: 48rem;
+  --section-space: clamp(4rem, 8vw, 7rem);
 }
 
 @theme inline {
+  --color-forest-green: var(--forest-green);
+  --color-solar-gold: var(--solar-gold);
+  --color-off-white: var(--off-white);
+  --color-charcoal: var(--charcoal);
+  --color-white: var(--white);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+  --text-display: clamp(2.75rem, 6vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-heading: clamp(2rem, 4vw, 3rem);
+  --text-heading--line-height: 1.15;
+  --text-title: clamp(1.5rem, 2.5vw, 2rem);
+  --text-title--line-height: 1.25;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  --spacing-gutter: var(--page-gutter);
+  --spacing-section: var(--section-space);
+  --container-site: var(--content-width);
+  --container-reading: var(--reading-width);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--charcoal);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--off-white);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: var(--content-width);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .site-container--reading {
+    max-width: var(--reading-width);
+  }
+
+  .section-padding {
+    padding-block: var(--section-space);
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 0.75rem 1.25rem;
+    font: inherit;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .button:disabled,
+  .button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .button-primary {
+    background-color: var(--forest-green);
+    color: var(--off-white);
+  }
+
+  .button-primary:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: color-mix(in srgb, var(--forest-green), black 12%);
+  }
+
+  .button-accent {
+    background-color: var(--solar-gold);
+    color: var(--charcoal);
+  }
+
+  .button-accent:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: color-mix(in srgb, var(--solar-gold), black 10%);
+  }
+
+  .button-secondary {
+    border-color: var(--forest-green);
+    background-color: transparent;
+    color: var(--forest-green);
+  }
+
+  .button-secondary:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: color-mix(in srgb, var(--forest-green), transparent 94%);
+  }
 }
