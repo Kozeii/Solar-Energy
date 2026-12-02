@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -8,85 +9,30 @@ const focusAreas = [
   "Maintenance and technical support",
 ];
 
-function SolarEngineeringVisual() {
+function SolarEngineeringPhoto() {
   return (
     <figure className="mx-auto w-full min-w-0">
       <div className="relative aspect-[26/21] w-full overflow-hidden rounded-3xl border border-forest-green/10 bg-off-white">
-        <svg
-          aria-hidden="true"
-          className="absolute inset-0 block h-full w-full"
-          viewBox="60 40 520 420"
-          fill="none"
-          preserveAspectRatio="xMidYMid meet"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <rect
-            x="1"
-            y="1"
-            width="638"
-            height="498"
-            rx="24"
-            fill="var(--off-white)"
-          />
-          <path
-            d="M68 137c50-39 99-39 148 0s98 39 147 0 98-39 148 0 49 39 98 0M51 172c55-43 110-43 165 0s110 43 165 0 110-43 165 0 55 43 110 0M70 364c46-36 92-36 138 0s92 36 138 0 92-36 138 0 92 36 138 0"
-            stroke="var(--forest-green)"
-            strokeOpacity=".12"
-            strokeWidth="2"
-          />
-          <path
-            d="m78 164 447-43 40 278-454 46-33-281Z"
-            fill="var(--white)"
-            stroke="var(--forest-green)"
-            strokeOpacity=".3"
-            strokeWidth="2"
-            strokeDasharray="7 8"
-          />
-          <g transform="rotate(-7 320 255)">
-            <rect
-              x="154"
-              y="145"
-              width="332"
-              height="220"
-              rx="8"
-              fill="var(--forest-green)"
-            />
-            <path
-              d="M237 145v220m83-220v220m83-220v220m-249-147h332m-332 73h332"
-              stroke="var(--off-white)"
-              strokeOpacity=".72"
-              strokeWidth="3"
-            />
-            <rect
-              x="154"
-              y="145"
-              width="332"
-              height="220"
-              rx="8"
-              stroke="var(--forest-green)"
-              strokeWidth="4"
-            />
-          </g>
-          <circle cx="515" cy="86" r="26" fill="var(--solar-gold)" />
-          <path
-            d="M515 47V38m0 96v-9m39-39h9m-96 0h9m67-27 7-7m-68 68 7-7m54 0 7 7m-68-68 7 7"
-            stroke="var(--solar-gold)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <path
-            d="m153 387 31-3m282-29 31-3"
-            stroke="var(--forest-green)"
-            strokeOpacity=".45"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <circle cx="119" cy="202" r="6" fill="var(--solar-gold)" />
-          <circle cx="527" cy="346" r="6" fill="var(--solar-gold)" />
-        </svg>
+        <Image
+          src="/images/solar-engineers-site-assessment-pexels.jpg"
+          alt="Two site professionals in hard hats reviewing plans beside solar panels"
+          fill
+          sizes="(max-width: 1023px) 100vw, 50vw"
+          className="object-cover"
+        />
       </div>
       <figcaption className="mt-3 text-center text-xs text-charcoal/70">
-        Conceptual site-planning illustration, not a company project image.
+        Illustrative site-assessment photo—not a Bella Energy Solar project.
+        {" "}Photo by{" "}
+        <a
+          href="https://www.pexels.com/photo/electricians-inspecting-the-solar-panels-4254169/"
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-2"
+        >
+          Gustavo Fring on Pexels
+        </a>
+        .
       </figcaption>
     </figure>
   );
@@ -144,7 +90,7 @@ export default function About() {
           </Link>
         </div>
 
-        <SolarEngineeringVisual />
+        <SolarEngineeringPhoto />
       </div>
     </section>
   );

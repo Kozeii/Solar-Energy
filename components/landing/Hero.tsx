@@ -1,78 +1,34 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 
-function SolarIllustration() {
+function SolarPhoto() {
   return (
     <figure className="mx-auto w-full min-w-0">
       <div className="overflow-hidden rounded-[1.75rem] border border-forest-green/10 bg-white p-2 shadow-[0_24px_70px_-48px_rgba(32,41,35,0.55)] sm:p-4">
-        <svg
-          aria-hidden="true"
-          className="block h-auto w-full max-w-full"
-          viewBox="0 0 640 500"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <rect
-            x="1"
-            y="1"
-            width="638"
-            height="498"
-            rx="24"
-            fill="var(--off-white)"
+        <div className="relative aspect-[32/25] w-full overflow-hidden rounded-[1.25rem]">
+          <Image
+            src="/images/rooftop-solar-panels-pexels.jpg"
+            alt="Rows of rooftop solar panels on a tiled residential roof"
+            fill
+            preload
+            sizes="(max-width: 1023px) 100vw, (max-width: 1280px) 50vw, 640px"
+            className="object-cover"
           />
-          <circle cx="500" cy="112" r="44" fill="var(--solar-gold)" />
-          <path
-            d="M456 112h-17m122 0h-17m-44-44V51m0 122v-17m-31-75-12-12m86 86-12-12m0-62 12-12m-86 86 12-12"
-            stroke="var(--solar-gold)"
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-          <path
-            d="M1 300c82-27 145-18 222 2 102 26 188 11 416-33v230H1V300Z"
-            fill="var(--forest-green)"
-            fillOpacity=".06"
-          />
-          <path
-            d="M1 364c108-24 194-22 285 2 104 27 192 22 353-16v149H1V364Z"
-            fill="var(--forest-green)"
-            fillOpacity=".1"
-          />
-          <path
-            d="m205 369-13 57m286-79 20 78"
-            stroke="var(--forest-green)"
-            strokeWidth="8"
-            strokeLinecap="round"
-          />
-          <path
-            d="M163 430h372"
-            stroke="var(--forest-green)"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-          <path
-            d="m126 218 350-24 69 151-350 27-69-154Z"
-            fill="var(--forest-green)"
-            stroke="var(--forest-green)"
-            strokeWidth="8"
-            strokeLinejoin="round"
-          />
-          <path
-            d="m145 255 350-25m-332 62 350-25m-331 62 350-26m-317-141 67 151m21-157 67 151m21-158 67 152"
-            stroke="var(--off-white)"
-            strokeOpacity=".78"
-            strokeWidth="3"
-          />
-          <path
-            d="M93 461h455"
-            stroke="var(--forest-green)"
-            strokeOpacity=".25"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </svg>
+        </div>
       </div>
       <figcaption className="mt-3 text-center text-xs text-charcoal/70">
-        Conceptual illustration — not a Bella Energy Solar installation.
+        Illustrative rooftop solar image—not a Bella Energy Solar installation.
+        {" "}Photo by{" "}
+        <a
+          href="https://www.pexels.com/photo/solar-panels-on-tiled-roofs-in-residential-area-38021376/"
+          target="_blank"
+          rel="noreferrer"
+          className="underline underline-offset-2"
+        >
+          Lena Netkach on Pexels
+        </a>
+        .
       </figcaption>
     </figure>
   );
@@ -125,7 +81,7 @@ export default function Hero() {
             </Link>
           </div>
         </div>
-        <SolarIllustration />
+        <SolarPhoto />
       </div>
     </section>
   );

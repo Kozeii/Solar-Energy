@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import type { MouseEvent, MouseEventHandler } from "react";
 
 const navigationItems = [
   { label: "Home", href: "#home" },
@@ -11,7 +14,13 @@ const navigationItems = [
 
 const consultationLabel = "Get a Consultation";
 
-function NavigationLinks({ className }: { className: string }) {
+function NavigationLinks({
+  className,
+  onNavigate,
+}: {
+  className: string;
+  onNavigate?: MouseEventHandler<HTMLAnchorElement>;
+}) {
   return (
     <ul className={className}>
       {navigationItems.map((item) => (
@@ -19,6 +28,7 @@ function NavigationLinks({ className }: { className: string }) {
           <Link
             className="block rounded px-2 py-2 text-sm font-medium text-charcoal underline-offset-4 hover:text-forest-green hover:underline"
             href={item.href}
+            onClick={onNavigate}
           >
             {item.label}
           </Link>
@@ -28,15 +38,19 @@ function NavigationLinks({ className }: { className: string }) {
   );
 }
 
+function closeMobileMenu(event: MouseEvent<HTMLAnchorElement>) {
+  event.currentTarget.closest("details")?.removeAttribute("open");
+}
+
 export default function Navbar() {
   return (
     <header className="relative z-30 border-b border-forest-green/10 bg-off-white">
-      <Link
+      <a
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-charcoal"
         href="#main-content"
       >
         Skip to content
-      </Link>
+      </a>
       <div className="site-container flex min-h-20 items-center justify-between gap-4">
         <Link
           className="shrink-0 text-lg font-semibold tracking-tight text-forest-green"
@@ -74,10 +88,14 @@ export default function Navbar() {
             className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-forest-green/10 bg-white p-3 shadow-xl"
             aria-label="Mobile navigation"
           >
-            <NavigationLinks className="flex flex-col gap-1" />
+            <NavigationLinks
+              className="flex flex-col gap-1"
+              onNavigate={closeMobileMenu}
+            />
             <Link
               className="button button-primary mt-2 w-full"
               href="#contact"
+              onClick={closeMobileMenu}
             >
               {consultationLabel}
             </Link>
