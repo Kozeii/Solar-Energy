@@ -11,6 +11,6 @@ const siteConfigs = {
 
 type SiteKey = keyof typeof siteConfigs;
 
-const activeSiteKey: SiteKey = "rta";
+const activeSiteKey: SiteKey = "bella";
 
 export const activeSiteConfig: SiteConfig = siteConfigs[activeSiteKey];
