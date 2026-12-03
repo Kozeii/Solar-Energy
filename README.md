@@ -2,7 +2,7 @@
 
 A responsive, single-page website template for solar businesses. Business identity, page copy, services, contact information, brand colors, navigation, and SEO metadata are managed through a typed site configuration.
 
-The repository includes Bella Energy Solar, its main prospect configuration, plus a fictional Suncrest template demo and a separate RTA Solar prospect configuration. The active build-time selector currently selects RTA Solar, based in Santa Maria, Bulacan, Philippines. Change the selector before building for another business.
+The repository includes Bella Energy Solar, its main prospect configuration, plus a fictional Suncrest template demo and a separate RTA Solar prospect configuration. Every build requires `SITE_VARIANT` to select `bella`, `rta`, or `suncrest`. Missing or unsupported values stop the build instead of silently selecting the wrong business.
 
 ## Technology
 
@@ -39,9 +39,30 @@ Run `npm run start` after a successful production build to serve that build loca
 
 ## Customizing a business
 
-The configuration structure is defined by `SiteConfig` in [`types/site.ts`](./types/site.ts). The page and root layout both use the same selected configuration from [`config/active-site.ts`](./config/active-site.ts). Change its `activeSiteKey` build-time selector to `"bella"`, `"suncrest"`, or `"rta"` to choose the configuration for the next build. The Bella configuration is in [`config/site.ts`](./config/site.ts); the fictional Suncrest test configuration is in [`config/suncrest.ts`](./config/suncrest.ts); the RTA prospect configuration is in [`config/rta.ts`](./config/rta.ts).
+The configuration structure is defined by `SiteConfig` in [`types/site.ts`](./types/site.ts). The page and root layout both use the same selected configuration from [`config/active-site.ts`](./config/active-site.ts), selected by the build-time `SITE_VARIANT` environment variable. Supported values are exactly `"bella"`, `"rta"`, and `"suncrest"`; there is no default. The Bella configuration is in [`config/site.ts`](./config/site.ts); the fictional Suncrest test configuration is in [`config/suncrest.ts`](./config/suncrest.ts); the RTA prospect configuration is in [`config/rta.ts`](./config/rta.ts).
 
 Edit business content in that business's configuration file, not in the shared landing components. Keep the selected object typed as `SiteConfig`; the configuration uses `satisfies SiteConfig` so TypeScript checks required fields and supported icon keys without duplicating the type.
+
+### Build-time site selection and Vercel projects
+
+Set `SITE_VARIANT` before running the app locally. In PowerShell, for example:
+
+```powershell
+$env:SITE_VARIANT = "bella"
+npm run dev
+```
+
+Use `"rta"` or `"suncrest"` for the other configurations. In Bash, set it for a command with `SITE_VARIANT=bella npm run dev`. The same value must be present when running `npm run build`; changing it after a build does not switch the already-built website.
+
+Each existing Vercel project needs its own project-level environment variable, even when multiple projects use this same GitHub repository. In each project's **Settings → Environment Variables**, set `SITE_VARIANT` for the deployment environments that project uses:
+
+| Vercel project | `SITE_VARIANT` |
+| --- | --- |
+| Bella Energy | `bella` |
+| RTA Solar | `rta` |
+| Suncrest | `suncrest` |
+
+Keep the values scoped to their respective projects; do not share one site's value across the projects. After changing a value, trigger a new deployment so the site is built with it. An unset or unsupported value intentionally fails with an explicit error.
 
 ### Identity and wordmark
 
@@ -100,10 +121,10 @@ The app is currently composed in [`app/page.tsx`](./app/page.tsx), global styles
 
 ## Deployment
 
-1. Review the active site configuration, assets, and production build.
+1. Review the site configuration, assets, and production build.
 2. Push the project to a GitHub repository using your normal branch and review workflow.
-3. In Vercel, import the GitHub repository and confirm the detected Next.js build settings.
+3. In each existing Vercel project, confirm the GitHub repository connection and its project-specific `SITE_VARIANT` value.
 4. Deploy a preview, check the page and metadata, then promote or merge the approved change to the production branch.
-5. Vercel can build and deploy subsequent pushes to the connected branches.
+5. Vercel can build and deploy subsequent pushes to the connected branches using each project's own value.
 
-No environment variables are currently required by this project. Add and configure variables only if a future integration actually needs them; keep secrets out of the repository.
+`SITE_VARIANT` is required at build time. No other environment variables are currently required by this project. Keep local `.env` files and any future integration secrets out of the repository.
