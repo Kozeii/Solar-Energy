@@ -46,31 +46,44 @@ export default function Services({ content }: ServicesProps) {
           </p>
         </div>
 
-        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {content.items.map(({ title, description, icon }) => {
-            const Icon = serviceIcons[icon];
+        {content.items.length > 0 ? (
+          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+            {content.items.map(({ title, description, icon }) => {
+              const Icon = serviceIcons[icon];
 
-            return (
-              <li
-                className="group h-full rounded-2xl border border-forest-green/10 bg-surface p-6 text-charcoal shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-forest-green/30 hover:shadow-md motion-reduce:transition-none"
-                key={title}
-              >
-                <span className="mb-5 flex size-11 items-center justify-center rounded-full bg-solar-gold/15 text-forest-green transition-colors group-hover:bg-solar-gold/25 motion-reduce:transition-none">
-                  <Icon
-                    aria-hidden="true"
-                    className="size-5"
-                    focusable="false"
-                    strokeWidth={1.75}
-                  />
-                </span>
-                <h3 className="text-title font-semibold text-charcoal">
-                  {title}
-                </h3>
-                <p className="mt-3 text-body text-charcoal/75">{description}</p>
-              </li>
-            );
-          })}
-        </ul>
+              return (
+                <li
+                  className="group h-full rounded-2xl border border-forest-green/10 bg-surface p-6 text-charcoal shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-forest-green/30 hover:shadow-md motion-reduce:transition-none"
+                  key={title}
+                >
+                  <span className="mb-5 flex size-11 items-center justify-center rounded-full bg-solar-gold/15 text-forest-green transition-colors group-hover:bg-solar-gold/25 motion-reduce:transition-none">
+                    <Icon
+                      aria-hidden="true"
+                      className="size-5"
+                      focusable="false"
+                      strokeWidth={1.75}
+                    />
+                  </span>
+                  <h3 className="text-title font-semibold text-charcoal">
+                    {title}
+                  </h3>
+                  <p className="mt-3 text-body text-charcoal/75">
+                    {description}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          content.emptyMessage && (
+            <p
+              className="mt-10 rounded-2xl border border-secondary/25 bg-surface p-6 text-body text-charcoal/80"
+              role="note"
+            >
+              {content.emptyMessage}
+            </p>
+          )
+        )}
 
         <div className="mt-10 flex justify-center">
           <Link className="button button-primary" href={content.cta.href}>

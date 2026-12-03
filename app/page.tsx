@@ -1,4 +1,5 @@
 import About from "@/components/landing/About";
+import SolarPackages from "@/components/landing/SolarPackages";
 import Contact from "@/components/landing/Contact";
 import Footer from "@/components/landing/Footer";
 import Hero from "@/components/landing/Hero";
@@ -17,16 +18,29 @@ export default function Home() {
     "how-it-works",
     "contact",
   ]);
+  if (config.solarPackages) {
+    renderedSectionIds.add("solar-packages");
+  }
   if (config.projects) {
     renderedSectionIds.add("projects");
   }
 
   const isRenderedSectionHref = (href: string) =>
     href.startsWith("#") && renderedSectionIds.has(href.slice(1));
+  const isConfiguredPhoneHref = (href: string) =>
+    Boolean(config.contact.phone?.href && href === config.contact.phone.href);
   const navigation = config.navigation.primary.filter(({ href }) =>
     isRenderedSectionHref(href),
   );
-  const headerCta = isRenderedSectionHref(config.navigation.headerCta.href)
+  const inquiryServices = [
+    ...config.services.items.map(({ title }) => title),
+    ...(config.solarPackages?.items.map(
+      ({ systemSize }) => `${systemSize} solar package`,
+    ) ?? []),
+  ];
+  const headerCta =
+    isRenderedSectionHref(config.navigation.headerCta.href) ||
+    isConfiguredPhoneHref(config.navigation.headerCta.href)
     ? config.navigation.headerCta
     : undefined;
 
@@ -39,14 +53,26 @@ export default function Home() {
       />
       <main id="main-content" tabIndex={-1}>
         <Hero content={config.hero} />
+        {config.solarPackages && (
+          <SolarPackages content={config.solarPackages} />
+        )}
         <Services content={config.services} />
         <About content={config.about} />
-        <Projects content={config.projects} />
-        <HowItWorks content={config.customerJourney} />
+        {config.solarPackages ? (
+          <>
+            <HowItWorks content={config.customerJourney} />
+            <Projects content={config.projects} />
+          </>
+        ) : (
+          <>
+            <Projects content={config.projects} />
+            <HowItWorks content={config.customerJourney} />
+          </>
+        )}
         <Contact
           content={config.contact}
           formConfig={config.inquiryForm}
-          services={config.services.items}
+          services={inquiryServices}
         />
       </main>
       <Footer

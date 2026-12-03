@@ -5,7 +5,7 @@ import type { SiteConfig, SiteContactDetail } from "@/types/site";
 type ContactProps = {
   content: SiteConfig["contact"];
   formConfig: SiteConfig["inquiryForm"];
-  services: SiteConfig["services"]["items"];
+  services: string[];
 };
 
 type ContactDetailRowProps = {

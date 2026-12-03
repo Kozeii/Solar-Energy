@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
+import BrandMark from "@/components/landing/BrandMark";
 import type { SiteConfig, SiteNavigationItem } from "@/types/site";
 
 async function CurrentYear() {
@@ -67,10 +68,13 @@ export default function Footer({
                 className="rounded-sm underline-offset-4 hover:underline"
                 href="#home"
               >
-                {identity.name}
+                <BrandMark
+                  identity={identity}
+                  imageClassName="h-12 w-auto max-w-[16rem] object-contain"
+                />
               </Link>
             </h2>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-white/75">
+            <p className="mt-3 max-w-[24rem] text-sm leading-6 text-white/75">
               {identity.tagline}
             </p>
           </div>

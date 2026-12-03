@@ -7,7 +7,7 @@ const controlClasses =
   "mt-2 min-h-12 w-full rounded-xl border border-forest-green/20 bg-surface px-4 py-3 text-body text-charcoal";
 
 type InquiryFormProps = {
-  services: SiteConfig["services"]["items"];
+  services: string[];
   config: SiteConfig["inquiryForm"];
 };
 
@@ -153,9 +153,9 @@ export default function InquiryForm({ services, config }: InquiryFormProps) {
             name="service"
           >
             <option value="">{config.servicePlaceholder}</option>
-            {services.map(({ title }) => (
-              <option key={title} value={title}>
-                {title}
+            {services.map((service) => (
+              <option key={service} value={service}>
+                {service}
               </option>
             ))}
           </select>

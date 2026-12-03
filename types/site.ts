@@ -74,6 +74,28 @@ export type ProjectGalleryConfig = ProjectGalleryBase &
     | { presentation: "verified"; disclaimer?: string }
   );
 
+export type SolarPackageItem = {
+  systemSize: string;
+  panelCount: number;
+  pvCapacity: string;
+};
+
+export type SolarPackagesConfig = {
+  eyebrow: string;
+  heading: string;
+  introduction: string;
+  packageLabels: {
+    systemSize: string;
+    panelCount: string;
+    pvCapacity: string;
+  };
+  items: SolarPackageItem[];
+  inclusionHeading: string;
+  inclusions: string[];
+  technicalNotice: string;
+  cta: SiteCta;
+};
+
 export type SiteConfig = {
   identity: {
     name: string;
@@ -84,6 +106,7 @@ export type SiteConfig = {
     colorScheme: "light" | "dark";
     colors: {
       primary: `#${string}`;
+      secondary?: `#${string}`;
       accent: `#${string}`;
       background: `#${string}`;
       surface?: `#${string}`;
@@ -119,8 +142,10 @@ export type SiteConfig = {
     heading: string;
     introduction: string;
     items: SiteService[];
+    emptyMessage?: string;
     cta: SiteCta;
   };
+  solarPackages?: SolarPackagesConfig;
   projects?: ProjectGalleryConfig;
   customerJourney: {
     label: string;

@@ -2,7 +2,7 @@
 
 A responsive, single-page website template for solar businesses. Business identity, page copy, services, contact information, brand colors, navigation, and SEO metadata are managed through a typed site configuration.
 
-The active example configuration is Bella Energy Solar, based in Santa Maria, Bulacan, Philippines. It includes Bella-specific content and client-scoped images; update these before adapting the site for another business.
+The repository includes Bella Energy Solar, its main prospect configuration, plus a fictional Suncrest template demo and a separate RTA Solar prospect configuration. The active build-time selector currently selects RTA Solar, based in Santa Maria, Bulacan, Philippines. Change the selector before building for another business.
 
 ## Technology
 
@@ -39,19 +39,17 @@ Run `npm run start` after a successful production build to serve that build loca
 
 ## Customizing a business
 
-The configuration structure is defined by `SiteConfig` in [`types/site.ts`](./types/site.ts). The page and root layout both use the same selected configuration from [`config/active-site.ts`](./config/active-site.ts). Change its `activeSiteKey` build-time selector to `"bella"` or `"suncrest"` to choose the configuration for the next build. The Bella configuration is in [`config/site.ts`](./config/site.ts); the fictional Suncrest test configuration is in [`config/suncrest.ts`](./config/suncrest.ts).
+The configuration structure is defined by `SiteConfig` in [`types/site.ts`](./types/site.ts). The page and root layout both use the same selected configuration from [`config/active-site.ts`](./config/active-site.ts). Change its `activeSiteKey` build-time selector to `"bella"`, `"suncrest"`, or `"rta"` to choose the configuration for the next build. The Bella configuration is in [`config/site.ts`](./config/site.ts); the fictional Suncrest test configuration is in [`config/suncrest.ts`](./config/suncrest.ts); the RTA prospect configuration is in [`config/rta.ts`](./config/rta.ts).
 
 Edit business content in that business's configuration file, not in the shared landing components. Keep the selected object typed as `SiteConfig`; the configuration uses `satisfies SiteConfig` so TypeScript checks required fields and supported icon keys without duplicating the type.
 
-The configuration uses `satisfies SiteConfig`, so TypeScript checks required fields and supported icon keys without duplicating the type.
-
 ### Identity and wordmark
 
-Set `identity.name` and `identity.tagline` for the business name and supporting text. The name is used as the text wordmark when no logo is configured. To add a logo, set the optional `identity.logo` image object with a valid `src` and descriptive `alt` text. The configured logo is also used for the favicon; without one, the site uses the neutral [`public/icon.svg`](./public/icon.svg) fallback.
+Set `identity.name` and `identity.tagline` for the business name and supporting text. The name is used as the text wordmark when no logo is configured or its image fails to load. To add a logo, set the optional `identity.logo` image object with a valid `src` and descriptive `alt` text. The RTA configuration points to the included `public/images/rta-logo.png`; replace it with an approved logo when needed. The configured logo is also used for the favicon when its local file exists; otherwise the neutral [`public/icon.svg`](./public/icon.svg) is used.
 
 ### Brand colors and appearance
 
-Update `theme.colorScheme` and `theme.colors` in `config/site.ts`. The required colors are `primary`, `accent`, `background`, `foreground`, and `white`; `surface` is optional and defaults to `white`. Colors are supplied to global CSS as custom properties and mapped to Tailwind CSS 4 theme tokens. Components should use the existing semantic tokens rather than hardcoding a business palette.
+Update `theme.colorScheme` and `theme.colors` in the selected business configuration file. The required colors are `primary`, `accent`, `background`, `foreground`, and `white`; `secondary` and `surface` are optional. `secondary` falls back to `accent`, and `surface` falls back to `white`. Colors are supplied to global CSS as custom properties and mapped to Tailwind CSS 4 theme tokens. Components should use the existing semantic tokens rather than hardcoding a business palette.
 
 ### Page sections and customer journey
 
@@ -59,7 +57,8 @@ Update the corresponding configuration fields to change each section:
 
 - `hero`: heading, description, location, calls to action, and optional image.
 - `about`: eyebrow, heading, description, focus areas, call to action, and optional image.
-- `services`: heading, introduction, service descriptions, supported icon keys, and call to action. The inquiry form gets its service choices from this same `services.items` list.
+- `services`: heading, introduction, service descriptions, supported icon keys, and call to action. The inquiry form gets choices from this list and, when configured, the solar package sizes.
+- `solarPackages`: optional package specifications, advertised inclusions, and a technical verification notice. No prices are required.
 - `projects`: optional project gallery content and cards. Each card can omit its image. Set `presentation` to `illustrative` when examples are not verified client work; this mode requires a disclaimer. Use `verified` only for confirmed projects.
 - `customerJourney`: the section label, introduction, ordered steps, supported icons, and call to action. The example journey is explicitly proposed; confirm that any replacement process accurately describes the business.
 

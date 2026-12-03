@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { CSSProperties } from "react";
 import { activeSiteConfig } from "@/config/active-site";
 import "./globals.css";
@@ -47,7 +49,16 @@ function getIconHref(src?: string): string {
   }
 
   if (normalizedSrc.startsWith("/") && !normalizedSrc.startsWith("//")) {
-    return normalizedSrc;
+    const publicDirectory = path.resolve(process.cwd(), "public");
+    const iconPath = path.resolve(publicDirectory, normalizedSrc.slice(1));
+    if (
+      iconPath.startsWith(`${publicDirectory}${path.sep}`) &&
+      existsSync(iconPath)
+    ) {
+      return normalizedSrc;
+    }
+
+    return "/icon.svg";
   }
 
   return getHttpUrl(normalizedSrc)?.toString() ?? "/icon.svg";
@@ -78,6 +89,7 @@ export const metadata: Metadata = {
 
 type SiteThemeStyle = CSSProperties & {
   "--site-primary": string;
+  "--site-secondary": string;
   "--site-accent": string;
   "--site-background": string;
   "--site-surface": string;
@@ -91,6 +103,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const { colors } = theme;
   const themeStyle: SiteThemeStyle = {
     "--site-primary": colors.primary,
+    "--site-secondary": colors.secondary ?? colors.accent,
     "--site-accent": colors.accent,
     "--site-background": colors.background,
     "--site-surface": colors.surface ?? colors.white,

@@ -16,7 +16,7 @@
 
 @theme inline {
   --color-primary: var(--site-primary);
-  --color-secondary: var(--site-accent);
+  --color-secondary: var(--site-secondary, var(--site-accent));
   --color-accent: var(--site-accent);
   --color-background: var(--site-background);
   --color-surface: var(--site-surface, var(--site-white));
