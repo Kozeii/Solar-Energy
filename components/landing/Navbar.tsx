@@ -25,8 +25,8 @@ function NavigationLinks({
           <Link
             className={
               preventWrap
-                ? "block whitespace-nowrap rounded px-1 py-2 text-[0.8125rem] font-medium text-charcoal underline-offset-4 hover:text-forest-green hover:underline"
-                : "block rounded px-2 py-2 text-sm font-medium text-charcoal underline-offset-4 hover:text-forest-green hover:underline"
+                ? "block whitespace-nowrap rounded px-1 py-2 text-[0.8125rem] font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
+                : "block rounded px-2 py-2 text-sm font-medium text-foreground underline-offset-4 hover:text-primary hover:underline"
             }
             href={item.href}
             onClick={onNavigate}
@@ -43,10 +43,12 @@ function closeMobileMenu(event: MouseEvent<HTMLAnchorElement>) {
   event.currentTarget.closest("details")?.removeAttribute("open");
 }
 
-function RtaBranding({
+function ConfiguredBranding({
   identity,
+  branding,
 }: {
   identity: SiteConfig["identity"];
+  branding: NonNullable<SiteConfig["identity"]["navbar"]>;
 }) {
   const [imageFailed, setImageFailed] = useState(false);
   const logoSrc = identity.logo?.src.trim();
@@ -65,11 +67,13 @@ function RtaBranding({
       )}
       <span className="flex min-w-0 flex-col text-primary">
         <span className="text-xl font-extrabold leading-none tracking-[0.07em] sm:text-2xl">
-          RTA
+          {branding.wordmark}
         </span>
-        <span className="mt-1 max-w-full text-[0.6rem] font-semibold leading-tight tracking-[0.07em] sm:text-[0.7rem]">
-          AIRCON &amp; SOLAR ENERGY SERVICES
-        </span>
+        {branding.subtitle && (
+          <span className="mt-1 max-w-full text-[0.6rem] font-semibold leading-tight tracking-[0.07em] sm:text-[0.7rem]">
+            {branding.subtitle}
+          </span>
+        )}
       </span>
     </span>
   );
@@ -82,21 +86,21 @@ type NavbarProps = {
 };
 
 export default function Navbar({ identity, navigation, cta }: NavbarProps) {
-  const isRta = identity.name === "RTA Aircon & Solar Energy Services";
-  const brandingClassName = isRta
+  const isCompact = identity.navbar?.layout === "compact";
+  const brandingClassName = isCompact
     ? "min-w-0 flex-1 max-w-[16rem] text-primary xl:max-w-[13rem] xl:flex-none"
-    : "min-w-0 flex-1 text-lg font-semibold tracking-tight text-forest-green lg:max-w-[18rem] lg:flex-none";
-  const desktopNavigationClassName = isRta
+    : "min-w-0 flex-1 text-lg font-semibold tracking-tight text-primary lg:max-w-[18rem] lg:flex-none";
+  const desktopNavigationClassName = isCompact
     ? "hidden min-w-0 items-center gap-2 xl:flex"
     : "hidden items-center gap-4 lg:flex";
-  const mobileMenuClassName = isRta
+  const mobileMenuClassName = isCompact
     ? "group relative xl:hidden"
     : "group relative lg:hidden";
 
   return (
-    <header className="relative z-30 border-b border-forest-green/10 bg-off-white">
+    <header className="relative z-30 border-b border-primary/10 bg-background">
       <a
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:text-charcoal"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:text-foreground"
         href="#main-content"
       >
         Skip to content
@@ -107,8 +111,11 @@ export default function Navbar({ identity, navigation, cta }: NavbarProps) {
           href="#home"
           aria-label={`${identity.name} home`}
         >
-          {isRta ? (
-            <RtaBranding identity={identity} />
+          {identity.navbar ? (
+            <ConfiguredBranding
+              identity={identity}
+              branding={identity.navbar}
+            />
           ) : (
             <BrandMark
               identity={identity}
@@ -121,18 +128,18 @@ export default function Navbar({ identity, navigation, cta }: NavbarProps) {
           <nav aria-label="Primary navigation">
             <NavigationLinks
               className={
-                isRta
+                isCompact
                   ? "flex flex-nowrap items-center gap-1 xl:gap-2"
                   : "flex items-center gap-3 xl:gap-5"
               }
               items={navigation}
-              preventWrap={isRta}
+              preventWrap={isCompact}
             />
           </nav>
           {cta && (
             <Link
               className={`button button-primary ${
-                isRta ? "shrink-0 whitespace-nowrap px-4 text-sm" : ""
+                isCompact ? "shrink-0 whitespace-nowrap px-4 text-sm" : ""
               }`}
               href={cta.href}
             >
@@ -157,7 +164,7 @@ export default function Navbar({ identity, navigation, cta }: NavbarProps) {
             <span className="hidden group-open:inline">Close</span>
           </summary>
           <nav
-            className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-forest-green/10 bg-surface p-3 shadow-xl"
+            className="absolute right-0 top-full mt-3 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-primary/10 bg-surface p-3 shadow-xl"
             aria-label="Mobile navigation"
           >
             <NavigationLinks

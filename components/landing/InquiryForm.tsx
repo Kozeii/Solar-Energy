@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import type { SiteConfig } from "@/types/site";
 
 const controlClasses =
-  "mt-2 min-h-12 w-full rounded-xl border border-forest-green/20 bg-surface px-4 py-3 text-body text-charcoal";
+  "mt-2 min-h-12 w-full rounded-xl border border-primary/20 bg-surface px-4 py-3 text-body text-foreground";
 
 type InquiryFormProps = {
   services: string[];
@@ -26,10 +26,10 @@ export default function InquiryForm({ services, config }: InquiryFormProps) {
   }
 
   return (
-    <div className="rounded-3xl border border-forest-green/10 bg-off-white p-5 text-charcoal sm:p-8">
+    <div className="rounded-3xl border border-primary/10 bg-background p-5 text-foreground sm:p-8">
       <div className="mb-6">
         <h3 className="text-title font-semibold">{config.heading}</h3>
-        <p className="mt-2 text-sm text-charcoal/70">
+        <p className="mt-2 text-sm text-foreground/70">
           {config.requiredFieldsIntroduction}
         </p>
       </div>
@@ -43,7 +43,7 @@ export default function InquiryForm({ services, config }: InquiryFormProps) {
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label
-              className="text-sm font-medium text-charcoal"
+              className="text-sm font-medium text-foreground"
               htmlFor="inquiry-full-name"
             >
               {config.fields.fullName.label}
@@ -66,7 +66,7 @@ export default function InquiryForm({ services, config }: InquiryFormProps) {
 
           <div>
             <label
-              className="text-sm font-medium text-charcoal"
+              className="text-sm font-medium text-foreground"
               htmlFor="inquiry-contact-number"
             >
               {config.fields.contactNumber.label}
@@ -89,7 +89,7 @@ export default function InquiryForm({ services, config }: InquiryFormProps) {
 
           <div>
             <label
-              className="text-sm font-medium text-charcoal"
+              className="text-sm font-medium text-foreground"
               htmlFor="inquiry-location"
             >
               {config.fields.location.label}
@@ -112,11 +112,11 @@ export default function InquiryForm({ services, config }: InquiryFormProps) {
 
           <div>
             <label
-              className="text-sm font-medium text-charcoal"
+              className="text-sm font-medium text-foreground"
               htmlFor="inquiry-property-type"
             >
               {config.fields.propertyType.label}{" "}
-              <span className="font-normal text-charcoal/60">
+              <span className="font-normal text-foreground/60">
                 {config.fields.propertyType.optionalLabel}
               </span>
             </label>
@@ -138,11 +138,11 @@ export default function InquiryForm({ services, config }: InquiryFormProps) {
 
         <div>
           <label
-            className="text-sm font-medium text-charcoal"
+            className="text-sm font-medium text-foreground"
             htmlFor="inquiry-service"
           >
             {config.fields.service.label}{" "}
-            <span className="font-normal text-charcoal/60">
+            <span className="font-normal text-foreground/60">
               {config.fields.service.optionalLabel}
             </span>
           </label>
@@ -163,11 +163,11 @@ export default function InquiryForm({ services, config }: InquiryFormProps) {
 
         <div>
           <label
-            className="text-sm font-medium text-charcoal"
+            className="text-sm font-medium text-foreground"
             htmlFor="inquiry-message"
           >
             {config.fields.message.label}{" "}
-            <span className="font-normal text-charcoal/60">
+            <span className="font-normal text-foreground/60">
               {config.fields.message.optionalLabel}
             </span>
           </label>
@@ -179,10 +179,10 @@ export default function InquiryForm({ services, config }: InquiryFormProps) {
           />
         </div>
 
-        <p className="text-sm text-charcoal/70">{config.previewDisclosure}</p>
+        <p className="text-sm text-foreground/70">{config.previewDisclosure}</p>
 
         {formMessage && (
-          <p className="text-sm font-medium text-charcoal" role="status">
+          <p className="text-sm font-medium text-foreground" role="status">
             {formMessage}
           </p>
         )}

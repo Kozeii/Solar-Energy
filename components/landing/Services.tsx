@@ -30,18 +30,18 @@ export default function Services({ content }: ServicesProps) {
   return (
     <section
       id="services"
-      className="section-padding bg-off-white"
+      className="section-padding bg-background"
       aria-labelledby="services-heading"
     >
       <div className="site-container">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end lg:gap-12">
           <h2
             id="services-heading"
-            className="text-heading font-semibold text-charcoal"
+            className="text-heading font-semibold text-foreground"
           >
             {content.heading}
           </h2>
-          <p className="w-full min-w-0 text-body text-charcoal/80">
+          <p className="w-full min-w-0 text-body text-foreground/80">
             {content.introduction}
           </p>
         </div>
@@ -53,10 +53,10 @@ export default function Services({ content }: ServicesProps) {
 
               return (
                 <li
-                  className="group h-full rounded-2xl border border-forest-green/10 bg-surface p-6 text-charcoal shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-forest-green/30 hover:shadow-md motion-reduce:transition-none"
+                  className="group h-full rounded-2xl border border-primary/10 bg-surface p-6 text-foreground shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-primary/30 hover:shadow-md motion-reduce:transition-none"
                   key={title}
                 >
-                  <span className="mb-5 flex size-11 items-center justify-center rounded-full bg-solar-gold/15 text-forest-green transition-colors group-hover:bg-solar-gold/25 motion-reduce:transition-none">
+                  <span className="mb-5 flex size-11 items-center justify-center rounded-full bg-accent/15 text-primary transition-colors group-hover:bg-accent/25 motion-reduce:transition-none">
                     <Icon
                       aria-hidden="true"
                       className="size-5"
@@ -64,10 +64,10 @@ export default function Services({ content }: ServicesProps) {
                       strokeWidth={1.75}
                     />
                   </span>
-                  <h3 className="text-title font-semibold text-charcoal">
+                  <h3 className="text-title font-semibold text-foreground">
                     {title}
                   </h3>
-                  <p className="mt-3 text-body text-charcoal/75">
+                  <p className="mt-3 text-body text-foreground/75">
                     {description}
                   </p>
                 </li>
@@ -77,7 +77,7 @@ export default function Services({ content }: ServicesProps) {
         ) : (
           content.emptyMessage && (
             <p
-              className="mt-10 rounded-2xl border border-secondary/25 bg-surface p-6 text-body text-charcoal/80"
+              className="mt-10 rounded-2xl border border-secondary/25 bg-surface p-6 text-body text-foreground/80"
               role="note"
             >
               {content.emptyMessage}

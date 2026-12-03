@@ -96,11 +96,46 @@ export type SolarPackagesConfig = {
   cta: SiteCta;
 };
 
+export type SiteDesignTokens = {
+  layout?: {
+    pageGutter?: string;
+    contentWidth?: string;
+    readingWidth?: string;
+    sectionSpacing?: string;
+    heroContentWidth?: string;
+  };
+  typography?: {
+    sizes?: Partial<
+      Record<"display" | "heading" | "title" | "body" | "small", string>
+    >;
+    lineHeights?: Partial<
+      Record<
+        "display" | "heading" | "title" | "body" | "small",
+        string | number
+      >
+    >;
+    weights?: Partial<
+      Record<"normal" | "medium" | "semibold" | "bold" | "extrabold", number>
+    >;
+  };
+  radii?: Partial<
+    Record<"sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "button", string>
+  >;
+  effects?: {
+    softShadow?: string;
+  };
+};
+
 export type SiteConfig = {
   identity: {
     name: string;
     tagline: string;
     logo?: SiteImage;
+    navbar?: {
+      wordmark: string;
+      subtitle?: string;
+      layout?: "standard" | "compact";
+    };
   };
   theme: {
     colorScheme: "light" | "dark";
@@ -113,6 +148,7 @@ export type SiteConfig = {
       foreground: `#${string}`;
       white: `#${string}`;
     };
+    designTokens?: SiteDesignTokens;
   };
   navigation: {
     primary: SiteNavigationItem[];

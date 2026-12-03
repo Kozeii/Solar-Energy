@@ -23,7 +23,7 @@ export default function SolarPackages({ content }: SolarPackagesProps) {
         >
           {content.heading}
         </h2>
-        <p className="mt-4 max-w-reading text-body text-charcoal/80">
+        <p className="mt-4 max-w-reading text-body text-foreground/80">
           {content.introduction}
         </p>
 
@@ -61,7 +61,7 @@ export default function SolarPackages({ content }: SolarPackagesProps) {
                 </header>
                 <dl className="grid flex-1 grid-rows-2 divide-y divide-secondary/15 px-5 sm:px-6">
                   <div className="flex items-center justify-between gap-3 py-4">
-                    <dt className="flex items-center gap-3 text-sm font-medium text-charcoal">
+                    <dt className="flex items-center gap-3 text-sm font-medium text-foreground">
                       <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
                         <PanelsTopLeft
                           aria-hidden="true"
@@ -77,7 +77,7 @@ export default function SolarPackages({ content }: SolarPackagesProps) {
                     </dd>
                   </div>
                   <div className="flex items-center justify-between gap-3 py-4">
-                    <dt className="flex items-center gap-3 text-sm font-medium text-charcoal">
+                    <dt className="flex items-center gap-3 text-sm font-medium text-foreground">
                       <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
                         <Zap
                           aria-hidden="true"

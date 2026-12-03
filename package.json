@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:identity": "node scripts/check-homepage-identity.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.86.0",
