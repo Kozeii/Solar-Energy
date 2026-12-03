@@ -14,7 +14,7 @@ function SolarEngineeringPhoto({
 }) {
   return (
     <figure className="mx-auto w-full min-w-0">
-      <div className="relative aspect-[26/21] w-full overflow-hidden rounded-3xl border border-forest-green/10 bg-off-white">
+      <div className="relative aspect-[26/21] w-full overflow-hidden rounded-3xl border border-primary/10 bg-background">
         <Image
           src={image.src}
           alt={image.alt}
@@ -24,7 +24,7 @@ function SolarEngineeringPhoto({
         />
       </div>
       {(image.caption || image.credit) && (
-        <figcaption className="mt-3 text-center text-xs text-charcoal/70">
+        <figcaption className="mt-3 text-center text-xs text-foreground/70">
           {image.caption}
           {image.credit && (
             <>
@@ -63,29 +63,29 @@ export default function About({ content }: AboutProps) {
         }
       >
         <div className="min-w-0">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-forest-green">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-primary">
             {content.eyebrow}
           </p>
           <h2
             id="about-heading"
-            className="max-w-[18ch] text-heading font-semibold text-charcoal"
+            className="max-w-[18ch] text-heading font-semibold text-foreground"
           >
             {content.heading}
           </h2>
-          <p className="mt-5 max-w-prose text-body text-charcoal/80">
+          <p className="mt-5 max-w-prose text-body text-foreground/80">
             {content.description}
           </p>
 
           <div className="mt-8">
-            <h3 className="text-sm font-semibold text-charcoal">
+            <h3 className="text-sm font-semibold text-foreground">
               {content.focusHeading}
             </h3>
             <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
               {content.focusAreas.map((area) => (
-                <li className="flex items-start gap-3 text-body text-charcoal" key={area}>
+                <li className="flex items-start gap-3 text-body text-foreground" key={area}>
                   <span
                     aria-hidden="true"
-                    className="mt-[0.65em] size-2 shrink-0 rounded-full bg-solar-gold"
+                    className="mt-[0.65em] size-2 shrink-0 rounded-full bg-accent"
                   />
                   {area}
                 </li>

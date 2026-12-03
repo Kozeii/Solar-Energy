@@ -1,5 +1,10 @@
 import { Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import InquiryForm from "@/components/landing/InquiryForm";
+import {
+  getContactEmailHref,
+  getContactPhoneHref,
+  normalizeWebContactHref,
+} from "@/components/landing/contact-links";
 import type { SiteConfig, SiteContactDetail } from "@/types/site";
 
 type ContactProps = {
@@ -27,22 +32,22 @@ function ContactDetailRow({
 
   const content = href ? (
     <a
-      className="mt-1 text-body text-off-white/85 underline-offset-4 hover:underline"
+      className="mt-1 text-body text-background/85 underline-offset-4 hover:underline"
       href={href}
     >
       {detail.value}
     </a>
   ) : address ? (
-    <address className="mt-1 not-italic text-body text-off-white/85">
+    <address className="mt-1 not-italic text-body text-background/85">
       {detail.value}
     </address>
   ) : (
-    <p className="mt-1 text-body text-off-white/85">{detail.value}</p>
+    <p className="mt-1 text-body text-background/85">{detail.value}</p>
   );
 
   return (
-    <div className="flex items-start gap-4 border-t border-off-white/20 pt-6">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-solar-gold/15 text-solar-gold">
+    <div className="flex items-start gap-4 border-t border-background/20 pt-6">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent/15 text-accent">
         <Icon aria-hidden="true" className="size-5" focusable="false" />
       </span>
       <div>
@@ -64,19 +69,23 @@ export default function Contact({
     content.email,
   ].some((detail) => detail?.label.trim() && detail.value.trim());
   const socialLinks =
-    content.socialLinks?.filter(
-      ({ label, href }) => label.trim() && href.trim(),
-    ) ?? [];
+    content.socialLinks?.flatMap(({ label, href }) => {
+      const normalizedLabel = label.trim();
+      const normalizedHref = normalizeWebContactHref(href);
+      return normalizedLabel && normalizedHref
+        ? [{ label: normalizedLabel, href: normalizedHref }]
+        : [];
+    }) ?? [];
 
   return (
     <section
       id="contact"
-      className="section-padding bg-forest-green text-off-white"
+      className="section-padding bg-primary text-background"
       aria-labelledby="contact-heading"
     >
       <div className="site-container grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-16">
         <div>
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-off-white">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-background">
             {content.eyebrow}
           </p>
           <h2
@@ -85,7 +94,7 @@ export default function Contact({
           >
             {content.heading}
           </h2>
-          <p className="mt-5 max-w-reading text-body text-off-white/85">
+          <p className="mt-5 max-w-reading text-body text-background/85">
             {content.description}
           </p>
 
@@ -98,22 +107,12 @@ export default function Contact({
               />
               <ContactDetailRow
                 detail={content.phone}
-                href={
-                  content.phone?.href ??
-                  (content.phone?.value
-                    ? `tel:${content.phone.value.replace(/[^\d+]/g, "")}`
-                    : undefined)
-                }
+                href={getContactPhoneHref(content.phone)}
                 icon={Phone}
               />
               <ContactDetailRow
                 detail={content.email}
-                href={
-                  content.email?.href ??
-                  (content.email?.value
-                    ? `mailto:${content.email.value}`
-                    : undefined)
-                }
+                href={getContactEmailHref(content.email)}
                 icon={Mail}
               />
             </div>
@@ -125,7 +124,7 @@ export default function Contact({
                 {socialLinks.map(({ label, href }) => (
                   <li key={href}>
                     <a
-                      className="text-sm font-medium text-off-white underline-offset-4 hover:underline"
+                      className="text-sm font-medium text-background underline-offset-4 hover:underline"
                       href={href}
                     >
                       {label}

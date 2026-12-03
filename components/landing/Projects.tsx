@@ -17,22 +17,22 @@ export default function Projects({ content }: ProjectsProps) {
       aria-labelledby="projects-heading"
     >
       <div className="site-container">
-        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-forest-green">
+        <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-primary">
           {content.eyebrow}
         </p>
         <h2
           id="projects-heading"
-          className="text-heading font-semibold text-charcoal"
+          className="text-heading font-semibold text-foreground"
         >
           {content.heading}
         </h2>
-        <p className="mt-4 max-w-reading text-body text-charcoal/80">
+        <p className="mt-4 max-w-reading text-body text-foreground/80">
           {content.introduction}
         </p>
         {content.disclaimer && (
           <p
             role="note"
-            className="mt-6 rounded-xl border border-solar-gold/50 bg-off-white px-5 py-4 text-sm font-medium text-charcoal"
+            className="mt-6 rounded-xl border border-accent/50 bg-background px-5 py-4 text-sm font-medium text-foreground"
           >
             {content.disclaimer}
           </p>
@@ -46,9 +46,9 @@ export default function Projects({ content }: ProjectsProps) {
 
             return (
               <li key={project.title}>
-                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-forest-green/10 bg-surface">
+                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-primary/10 bg-surface">
                   {image && (
-                    <figure className="relative aspect-[4/3] overflow-hidden bg-off-white">
+                    <figure className="relative aspect-[4/3] overflow-hidden bg-background">
                       <Image
                         src={image.src}
                         alt={image.alt}
@@ -59,14 +59,14 @@ export default function Projects({ content }: ProjectsProps) {
                     </figure>
                   )}
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h3 className="text-lg font-semibold text-charcoal">
+                    <h3 className="text-lg font-semibold text-foreground">
                       {project.title}
                     </h3>
-                    <p className="mt-3 text-sm leading-6 text-charcoal/80">
+                    <p className="mt-3 text-sm leading-6 text-foreground/80">
                       {project.description}
                     </p>
                     {image?.credit && (
-                      <p className="mt-5 border-t border-forest-green/10 pt-4 text-xs text-charcoal/70">
+                      <p className="mt-5 border-t border-primary/10 pt-4 text-xs text-foreground/70">
                         Photo by{" "}
                         <a
                           href={image.credit.sourceUrl}

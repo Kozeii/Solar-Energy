@@ -3,6 +3,11 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import BrandMark from "@/components/landing/BrandMark";
+import {
+  getContactEmailHref,
+  getContactPhoneHref,
+  normalizeWebContactHref,
+} from "@/components/landing/contact-links";
 import type { SiteConfig, SiteNavigationItem } from "@/types/site";
 
 async function CurrentYear() {
@@ -35,17 +40,18 @@ export default function Footer({
   const phone = hasContactDetail(contact.phone) ? contact.phone : undefined;
   const email = hasContactDetail(contact.email) ? contact.email : undefined;
   const socialLinks =
-    contact.socialLinks?.filter(
-      ({ label, href }) => label.trim() && href.trim(),
-    ) ?? [];
+    contact.socialLinks?.flatMap(({ label, href }) => {
+      const normalizedLabel = label.trim();
+      const normalizedHref = normalizeWebContactHref(href);
+      return normalizedLabel && normalizedHref
+        ? [{ label: normalizedLabel, href: normalizedHref }]
+        : [];
+    }) ?? [];
   const hasContactInfo = Boolean(
     location || phone || email || socialLinks.length,
   );
-  const phoneHref =
-    phone?.href?.trim() ||
-    (phone ? `tel:${phone.value.replace(/[^\d+]/g, "")}` : undefined);
-  const emailHref =
-    email?.href?.trim() || (email ? `mailto:${email.value}` : undefined);
+  const phoneHref = getContactPhoneHref(phone);
+  const emailHref = getContactEmailHref(email);
   const formattedLocation = location
     ? /[.!?]$/.test(location.value)
       ? location.value
@@ -53,7 +59,7 @@ export default function Footer({
     : undefined;
 
   return (
-    <footer className="bg-forest-green text-white">
+    <footer className="bg-primary text-white">
       <div className="site-container py-12 sm:py-14">
         <div
           className={`grid gap-9 sm:grid-cols-2 lg:gap-12 ${
@@ -106,7 +112,7 @@ export default function Footer({
                 <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-white/75">
                   <MapPin
                     aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-solar-gold"
+                    className="mt-0.5 size-4 shrink-0 text-accent"
                   />
                   <span>{formattedLocation}</span>
                 </p>
@@ -115,16 +121,20 @@ export default function Footer({
                 <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-white/75">
                   <Phone
                     aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-solar-gold"
+                    className="mt-0.5 size-4 shrink-0 text-accent"
                   />
                   <span>
                     <span className="block text-white">{phone.label}</span>
-                    <a
-                      className="underline-offset-4 hover:underline"
-                      href={phoneHref}
-                    >
-                      {phone.value}
-                    </a>
+                    {phoneHref ? (
+                      <a
+                        className="underline-offset-4 hover:underline"
+                        href={phoneHref}
+                      >
+                        {phone.value}
+                      </a>
+                    ) : (
+                      <span>{phone.value}</span>
+                    )}
                   </span>
                 </p>
               )}
@@ -132,16 +142,20 @@ export default function Footer({
                 <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-white/75">
                   <Mail
                     aria-hidden="true"
-                    className="mt-0.5 size-4 shrink-0 text-solar-gold"
+                    className="mt-0.5 size-4 shrink-0 text-accent"
                   />
                   <span>
                     <span className="block text-white">{email.label}</span>
-                    <a
-                      className="underline-offset-4 hover:underline"
-                      href={emailHref}
-                    >
-                      {email.value}
-                    </a>
+                    {emailHref ? (
+                      <a
+                        className="underline-offset-4 hover:underline"
+                        href={emailHref}
+                      >
+                        {email.value}
+                      </a>
+                    ) : (
+                      <span>{email.value}</span>
+                    )}
                   </span>
                 </p>
               )}

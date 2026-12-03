@@ -1,0 +1,29 @@
+import { bellaEnergySolarConfig } from "@/config/site";
+import { rtaSolarConfig } from "@/config/rta";
+import { suncrestSolarSolutionsConfig } from "@/config/suncrest";
+import type { SiteConfig } from "@/types/site";
+
+export const siteRegistry = {
+  bella: bellaEnergySolarConfig,
+  rta: rtaSolarConfig,
+  suncrest: suncrestSolarSolutionsConfig,
+} satisfies Record<string, SiteConfig>;
+
+export type SiteVariant = keyof typeof siteRegistry;
+
+function isSiteVariant(value: string | undefined): value is SiteVariant {
+  return (
+    typeof value === "string" &&
+    Object.prototype.hasOwnProperty.call(siteRegistry, value)
+  );
+}
+
+export function getSiteConfig(variant: string | undefined): SiteConfig {
+  if (!isSiteVariant(variant)) {
+    throw new Error(
+      `Missing or invalid SITE_VARIANT "${variant ?? "<unset>"}". Expected one of: ${Object.keys(siteRegistry).join(", ")}.`,
+    );
+  }
+
+  return siteRegistry[variant];
+}

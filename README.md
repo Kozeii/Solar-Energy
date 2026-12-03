@@ -20,28 +20,54 @@ The repository includes Bella Energy Solar, its main prospect configuration, plu
 
 ### Install and run locally
 
+Set `SITE_VARIANT` before starting the development server. Choose exactly one of `bella`, `rta`, or `suncrest`; an unset or unsupported value stops the app with an error.
+
+Install dependencies:
+
 ```bash
 npm ci
+```
+
+Start the server in PowerShell:
+
+```powershell
+$env:SITE_VARIANT = "bella"
 npm run dev
 ```
+
+Start the server in a Unix-like terminal:
+
+```bash
+SITE_VARIANT=bella npm run dev
+```
+
+Replace `bella` with `rta` or `suncrest` to run the other configurations.
 
 Open [http://localhost:3000](http://localhost:3000) to view the site. The development server reloads as files change.
 
 ### Lint and production build
 
 ```bash
+npx tsc --noEmit
 npm run lint
 npm run build
+npm run check:identity
 npm run start
 ```
 
-Run `npm run start` after a successful production build to serve that build locally. The available npm scripts are defined in `package.json`.
+Run these checks with the same `SITE_VARIANT` used for the build. `npm run check:identity` verifies the generated homepage title. Run `npm run start` after a successful production build to serve that build locally. The available npm scripts are defined in `package.json`.
 
 ## Customizing a business
 
-The configuration structure is defined by `SiteConfig` in [`types/site.ts`](./types/site.ts). The page and root layout both use the same selected configuration from [`config/active-site.ts`](./config/active-site.ts), selected by the build-time `SITE_VARIANT` environment variable. Supported values are exactly `"bella"`, `"rta"`, and `"suncrest"`; there is no default. The Bella configuration is in [`config/site.ts`](./config/site.ts); the fictional Suncrest test configuration is in [`config/suncrest.ts`](./config/suncrest.ts); the RTA prospect configuration is in [`config/rta.ts`](./config/rta.ts).
+The configuration structure is defined by `SiteConfig` in [`types/site.ts`](./types/site.ts). The central registry in [`config/site-registry.ts`](./config/site-registry.ts) maps each `SITE_VARIANT` to its configuration. [`config/active-site.ts`](./config/active-site.ts) validates the build-time value and exports `activeSiteConfig`; both the page and root layout use that same export. The supported variant type is inferred from the registry keys, so adding a registry entry also extends the accepted variants. The Bella configuration is in [`config/site.ts`](./config/site.ts); the fictional Suncrest test configuration is in [`config/suncrest.ts`](./config/suncrest.ts); the RTA prospect configuration is in [`config/rta.ts`](./config/rta.ts).
 
 Edit business content in that business's configuration file, not in the shared landing components. Keep the selected object typed as `SiteConfig`; the configuration uses `satisfies SiteConfig` so TypeScript checks required fields and supported icon keys without duplicating the type.
+
+For the complete prospect-to-handoff process and reusable verification, QA, deployment, and handoff checklists, see the [Client Website Onboarding guide](./docs/client-onboarding.md).
+
+### Adding a future client
+
+Follow the [Client Website Onboarding guide](./docs/client-onboarding.md) for the complete process and reusable checklists. At code level, add a typed client config, register a unique `SITE_VARIANT`, update the CI matrix and identity expectation, then run the checks for every variant. Keep Vercel selection project-scoped; do not add client-specific selection logic to shared components or `config/active-site.ts`.
 
 ### Build-time site selection and Vercel projects
 
@@ -54,23 +80,35 @@ npm run dev
 
 Use `"rta"` or `"suncrest"` for the other configurations. In Bash, set it for a command with `SITE_VARIANT=bella npm run dev`. The same value must be present when running `npm run build`; changing it after a build does not switch the already-built website.
 
-Each existing Vercel project needs its own project-level environment variable, even when multiple projects use this same GitHub repository. In each project's **Settings → Environment Variables**, set `SITE_VARIANT` for the deployment environments that project uses:
+Each Vercel project needs its own project-level environment variable, even when multiple projects use this same GitHub repository. In each project's **Settings → Environment Variables**, set `SITE_VARIANT` separately for both **Production** and **Preview** deployments:
 
-| Vercel project | `SITE_VARIANT` |
-| --- | --- |
-| Bella Energy | `bella` |
-| RTA Solar | `rta` |
-| Suncrest | `suncrest` |
+| Vercel project | Production `SITE_VARIANT` | Preview `SITE_VARIANT` |
+| --- | --- | --- |
+| Bella Energy | `bella` | `bella` |
+| RTA Solar | `rta` | `rta` |
 
-Keep the values scoped to their respective projects; do not share one site's value across the projects. After changing a value, trigger a new deployment so the site is built with it. An unset or unsupported value intentionally fails with an explicit error.
+Set the same value for **Development** if that Vercel environment is used. Keep each value scoped to its project; do not use a shared team-level value to select a business, and do not rename this to `NEXT_PUBLIC_SITE_VARIANT`. `SITE_VARIANT` is read by server-side configuration code and is not exposed as a browser environment variable. After changing a value, create a new deployment so the site is rebuilt with it. An unset or unsupported value intentionally fails with an explicit error.
+
+Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm run check:identity` for each project value. For shared changes, repeat the checks for all three variants: `bella`, `rta`, and `suncrest`.
+
+Suncrest remains a demo/template variant and is included in local and CI build validation. This repository does not assume that a Suncrest Vercel project or production domain exists; configure one only if the project owner intends to host the demo.
 
 ### Identity and wordmark
 
-Set `identity.name` and `identity.tagline` for the business name and supporting text. The name is used as the text wordmark when no logo is configured or its image fails to load. To add a logo, set the optional `identity.logo` image object with a valid `src` and descriptive `alt` text. The RTA configuration points to the included `public/images/rta-logo.png`; replace it with an approved logo when needed. The configured logo is also used for the favicon when its local file exists; otherwise the neutral [`public/icon.svg`](./public/icon.svg) is used.
+Set `identity.name` and `identity.tagline` for the business name and supporting text. By default, `identity.name` is the text wordmark when no logo is configured or its image fails to load. To add a logo, set the optional `identity.logo` image object with a valid `src` and descriptive `alt` text. Optional `identity.navbar` settings override the navbar wordmark, configure a subtitle, and select a `standard` or `compact` layout; this text remains visible when the logo is missing. The RTA configuration uses this option for its compact RTA lockup. It points to the included `public/images/rta-logo.png`; replace it with an approved logo when needed. The configured logo is also used for the favicon when its local file exists; otherwise the neutral [`public/icon.svg`](./public/icon.svg) is used.
 
 ### Brand colors and appearance
 
 Update `theme.colorScheme` and `theme.colors` in the selected business configuration file. The required colors are `primary`, `accent`, `background`, `foreground`, and `white`; `secondary` and `surface` are optional. `secondary` falls back to `accent`, and `surface` falls back to `white`. Colors are supplied to global CSS as custom properties and mapped to Tailwind CSS 4 theme tokens. Components should use the existing semantic tokens rather than hardcoding a business palette.
+
+Optional `theme.designTokens` can tune shared presentation without changing section content:
+
+- `layout`: `pageGutter`, `contentWidth`, `readingWidth`, `sectionSpacing`, and `heroContentWidth` (which defaults to the current wider Hero cap).
+- `typography`: responsive `sizes` and `lineHeights` for display, heading, title, body, and small text, plus `weights` for normal, medium, semibold, bold, and extrabold.
+- `radii`: Tailwind radius values (`sm` through `3xl`) and the shared button radius.
+- `effects.softShadow`: a CSS `box-shadow` value for elements using the shared soft-shadow utility.
+
+All of these values are optional; unset values retain the current design defaults. Geist remains the shared, self-hosted font loaded with `next/font`; choosing another font family requires a deliberate static font integration rather than a runtime config string. The `.button` classes continue to provide common button structure and use the selected site's colors. Card layouts remain component-specific where their content and structure differ. The existing Bella, RTA, and Suncrest configs omit `designTokens`, preserving their current layouts.
 
 ### Page sections and customer journey
 
@@ -119,12 +157,14 @@ The app is currently composed in [`app/page.tsx`](./app/page.tsx), global styles
 - Illustrative project cards and images are examples, not evidence of completed client work. Keep the disclaimer visible and do not describe them as verified projects.
 - Verify all business claims, services, contact details, credentials, licenses, and project information with the business before publishing.
 
-## Deployment
+### Automated variant validation
 
-1. Review the site configuration, assets, and production build.
-2. Push the project to a GitHub repository using your normal branch and review workflow.
-3. In each existing Vercel project, confirm the GitHub repository connection and its project-specific `SITE_VARIANT` value.
-4. Deploy a preview, check the page and metadata, then promote or merge the approved change to the production branch.
-5. Vercel can build and deploy subsequent pushes to the connected branches using each project's own value.
+The GitHub Actions workflow at [`.github/workflows/site-validation.yml`](./.github/workflows/site-validation.yml) runs for pull requests targeting `main` and pushes to `main`. It independently type-checks, lints, builds, and verifies the generated homepage identity for `bella`, `rta`, and `suncrest`. The workflow validates repository code only; it does not deploy or inspect Vercel project settings.
+
+## Deployment and safe redeployment
+
+Follow the [Client Website Onboarding guide](./docs/client-onboarding.md) for project setup, Preview review, Production verification, handoff, and outreach. Do not deploy from the CI workflow; confirm the target project's settings and deployment identity with its owner.
+
+All client projects may build the same shared commit independently. Each build uses its own project-scoped `SITE_VARIANT`, so shared code updates can affect all clients' presentation or functionality without changing which client configuration each build selects. The GitHub Actions matrix checks all three configurations, but it does not verify Vercel settings or replace a Preview check in each affected project.
 
 `SITE_VARIANT` is required at build time. No other environment variables are currently required by this project. Keep local `.env` files and any future integration secrets out of the repository.

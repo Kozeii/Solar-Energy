@@ -8,10 +8,11 @@
   --font-body: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   --font-code: var(--font-geist-mono), monospace;
 
-  --page-gutter: clamp(1.25rem, 4vw, 2rem);
-  --content-width: 72rem;
-  --reading-width: 48rem;
-  --section-space: clamp(4rem, 8vw, 7rem);
+  --page-gutter: var(--site-page-gutter, clamp(1.25rem, 4vw, 2rem));
+  --content-width: var(--site-content-width, 72rem);
+  --reading-width: var(--site-reading-width, 48rem);
+  --section-space: var(--site-section-spacing, clamp(4rem, 8vw, 7rem));
+  --hero-content-width: var(--site-hero-content-width, 80rem);
 }
 
 @theme inline {
@@ -22,22 +23,29 @@
   --color-surface: var(--site-surface, var(--site-white));
   --color-foreground: var(--site-foreground);
   --color-white: var(--site-white);
-  --color-forest-green: var(--site-primary);
-  --color-solar-gold: var(--site-accent);
-  --color-off-white: var(--site-background);
-  --color-charcoal: var(--site-foreground);
   --font-sans: var(--font-body);
   --font-mono: var(--font-code);
-  --text-display: clamp(2.75rem, 6vw, 4.5rem);
-  --text-display--line-height: 1.05;
-  --text-heading: clamp(2rem, 4vw, 3rem);
-  --text-heading--line-height: 1.15;
-  --text-title: clamp(1.5rem, 2.5vw, 2rem);
-  --text-title--line-height: 1.25;
-  --text-body: 1rem;
-  --text-body--line-height: 1.6;
-  --text-small: 0.875rem;
-  --text-small--line-height: 1.5;
+  --text-display: var(--site-text-display, clamp(2.75rem, 6vw, 4.5rem));
+  --text-display--line-height: var(--site-line-height-display, 1.05);
+  --text-heading: var(--site-text-heading, clamp(2rem, 4vw, 3rem));
+  --text-heading--line-height: var(--site-line-height-heading, 1.15);
+  --text-title: var(--site-text-title, clamp(1.5rem, 2.5vw, 2rem));
+  --text-title--line-height: var(--site-line-height-title, 1.25);
+  --text-body: var(--site-text-body, 1rem);
+  --text-body--line-height: var(--site-line-height-body, 1.6);
+  --text-small: var(--site-text-small, 0.875rem);
+  --text-small--line-height: var(--site-line-height-small, 1.5);
+  --font-weight-normal: var(--site-font-weight-normal, 400);
+  --font-weight-medium: var(--site-font-weight-medium, 500);
+  --font-weight-semibold: var(--site-font-weight-semibold, 600);
+  --font-weight-bold: var(--site-font-weight-bold, 700);
+  --font-weight-extrabold: var(--site-font-weight-extrabold, 800);
+  --radius-sm: var(--site-radius-sm, 0.25rem);
+  --radius-md: var(--site-radius-md, 0.375rem);
+  --radius-lg: var(--site-radius-lg, 0.5rem);
+  --radius-xl: var(--site-radius-xl, 0.75rem);
+  --radius-2xl: var(--site-radius-2xl, 1rem);
+  --radius-3xl: var(--site-radius-3xl, 1.5rem);
   --spacing-xs: 0.5rem;
   --spacing-sm: 0.75rem;
   --spacing-md: 1rem;
@@ -77,6 +85,10 @@
     max-width: var(--reading-width);
   }
 
+  .site-container--hero {
+    max-width: var(--hero-content-width);
+  }
+
   .section-padding {
     padding-block: var(--section-space);
   }
@@ -88,10 +100,10 @@
     justify-content: center;
     gap: 0.5rem;
     border: 1px solid transparent;
-    border-radius: 9999px;
+    border-radius: var(--site-radius-button, 9999px);
     padding: 0.75rem 1.25rem;
     font: inherit;
-    font-weight: 600;
+    font-weight: var(--site-font-weight-semibold, 600);
     line-height: 1.25;
     text-align: center;
     text-decoration: none;
@@ -137,8 +149,20 @@
   }
 
   .shadow-theme-soft {
-    box-shadow:
-      0 24px 70px -48px
-      color-mix(in srgb, var(--site-foreground) 55%, transparent);
+    box-shadow: var(
+      --site-shadow-soft,
+      0 24px 70px -48px color-mix(in srgb, var(--site-foreground) 55%, transparent)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

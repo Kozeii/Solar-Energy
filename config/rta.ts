@@ -8,6 +8,11 @@ export const rtaSolarConfig = {
       src: "/images/rta-logo.png",
       alt: "RTA Aircon & Solar Energy Services logo",
     },
+    navbar: {
+      wordmark: "RTA",
+      subtitle: "AIRCON & SOLAR ENERGY SERVICES",
+      layout: "compact",
+    },
   },
   theme: {
     colorScheme: "light",
