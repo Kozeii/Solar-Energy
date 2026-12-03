@@ -1,74 +1,87 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { SiteConfig, SiteImage } from "@/types/site";
 
-const focusAreas = [
-  "Solar engineering and design",
-  "Drone mapping and site modeling",
-  "Installation supervision",
-  "Maintenance and technical support",
-];
+type AboutProps = {
+  content: SiteConfig["about"];
+};
 
-function SolarEngineeringPhoto() {
+function SolarEngineeringPhoto({
+  image,
+}: {
+  image: SiteImage;
+}) {
   return (
     <figure className="mx-auto w-full min-w-0">
       <div className="relative aspect-[26/21] w-full overflow-hidden rounded-3xl border border-forest-green/10 bg-off-white">
         <Image
-          src="/images/solar-engineers-site-assessment-pexels.jpg"
-          alt="Two site professionals in hard hats reviewing plans beside solar panels"
+          src={image.src}
+          alt={image.alt}
           fill
           sizes="(max-width: 1023px) 100vw, 50vw"
           className="object-cover"
         />
       </div>
-      <figcaption className="mt-3 text-center text-xs text-charcoal/70">
-        Illustrative site-assessment photo—not a Bella Energy Solar project.
-        {" "}Photo by{" "}
-        <a
-          href="https://www.pexels.com/photo/electricians-inspecting-the-solar-panels-4254169/"
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-2"
-        >
-          Gustavo Fring on Pexels
-        </a>
-        .
-      </figcaption>
+      {(image.caption || image.credit) && (
+        <figcaption className="mt-3 text-center text-xs text-charcoal/70">
+          {image.caption}
+          {image.credit && (
+            <>
+              {" "}Photo by{" "}
+              <a
+                href={image.credit.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="underline underline-offset-2"
+              >
+                {image.credit.photographer} on {image.credit.platform}
+              </a>
+              .
+            </>
+          )}
+        </figcaption>
+      )}
     </figure>
   );
 }
 
-export default function About() {
+export default function About({ content }: AboutProps) {
+  const image = content.image?.src.trim() ? content.image : undefined;
+
   return (
     <section
       id="about"
-      className="section-padding bg-white"
+      className="section-padding bg-surface"
       aria-labelledby="about-heading"
     >
-      <div className="site-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div
+        className={
+          image
+            ? "site-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16"
+            : "site-container grid items-center gap-12"
+        }
+      >
         <div className="min-w-0">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-forest-green">
-            About Bella Energy Solar
+            {content.eyebrow}
           </p>
           <h2
             id="about-heading"
             className="max-w-[18ch] text-heading font-semibold text-charcoal"
           >
-            Engineering solar solutions with purpose.
+            {content.heading}
           </h2>
           <p className="mt-5 max-w-prose text-body text-charcoal/80">
-            Bella Energy Solar is a solar engineering and energy solutions
-            business based in Santa Maria, Bulacan, Philippines. Its advertised
-            services include engineering and design, site modeling, installation
-            supervision, and technical support.
+            {content.description}
           </p>
 
           <div className="mt-8">
             <h3 className="text-sm font-semibold text-charcoal">
-              Business focus
+              {content.focusHeading}
             </h3>
             <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-              {focusAreas.map((area) => (
+              {content.focusAreas.map((area) => (
                 <li className="flex items-start gap-3 text-body text-charcoal" key={area}>
                   <span
                     aria-hidden="true"
@@ -80,8 +93,11 @@ export default function About() {
             </ul>
           </div>
 
-          <Link className="button button-primary mt-8" href="#services">
-            Explore Our Services
+          <Link
+            className="button button-primary mt-8"
+            href={content.cta.href}
+          >
+            {content.cta.label}
             <ArrowRight
               aria-hidden="true"
               className="size-4"
@@ -90,7 +106,7 @@ export default function About() {
           </Link>
         </div>
 
-        <SolarEngineeringPhoto />
+        {image && <SolarEngineeringPhoto image={image} />}
       </div>
     </section>
   );

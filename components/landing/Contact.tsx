@@ -1,7 +1,73 @@
-import { MapPin } from "lucide-react";
+import { Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import InquiryForm from "@/components/landing/InquiryForm";
+import type { SiteConfig, SiteContactDetail } from "@/types/site";
 
-export default function Contact() {
+type ContactProps = {
+  content: SiteConfig["contact"];
+  formConfig: SiteConfig["inquiryForm"];
+  services: SiteConfig["services"]["items"];
+};
+
+type ContactDetailRowProps = {
+  detail?: SiteContactDetail;
+  icon: LucideIcon;
+  href?: string;
+  address?: boolean;
+};
+
+function ContactDetailRow({
+  detail,
+  icon: Icon,
+  href,
+  address = false,
+}: ContactDetailRowProps) {
+  if (!detail?.label.trim() || !detail.value.trim()) {
+    return null;
+  }
+
+  const content = href ? (
+    <a
+      className="mt-1 text-body text-off-white/85 underline-offset-4 hover:underline"
+      href={href}
+    >
+      {detail.value}
+    </a>
+  ) : address ? (
+    <address className="mt-1 not-italic text-body text-off-white/85">
+      {detail.value}
+    </address>
+  ) : (
+    <p className="mt-1 text-body text-off-white/85">{detail.value}</p>
+  );
+
+  return (
+    <div className="flex items-start gap-4 border-t border-off-white/20 pt-6">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-solar-gold/15 text-solar-gold">
+        <Icon aria-hidden="true" className="size-5" focusable="false" />
+      </span>
+      <div>
+        <p className="text-sm font-semibold text-white">{detail.label}</p>
+        {content}
+      </div>
+    </div>
+  );
+}
+
+export default function Contact({
+  content,
+  formConfig,
+  services,
+}: ContactProps) {
+  const hasContactDetails = [
+    content.location,
+    content.phone,
+    content.email,
+  ].some((detail) => detail?.label.trim() && detail.value.trim());
+  const socialLinks =
+    content.socialLinks?.filter(
+      ({ label, href }) => label.trim() && href.trim(),
+    ) ?? [];
+
   return (
     <section
       id="contact"
@@ -11,37 +77,67 @@ export default function Contact() {
       <div className="site-container grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start lg:gap-16">
         <div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-off-white">
-            Contact
+            {content.eyebrow}
           </p>
           <h2
             id="contact-heading"
             className="max-w-[18ch] text-heading font-semibold text-white"
           >
-            Let&apos;s discuss your solar project.
+            {content.heading}
           </h2>
           <p className="mt-5 max-w-reading text-body text-off-white/85">
-            Have a project in mind? Share your requirements and let Bella Energy
-            Solar know how they can assist.
+            {content.description}
           </p>
 
-          <div className="mt-10 flex items-start gap-4 border-t border-off-white/20 pt-6">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-solar-gold/15 text-solar-gold">
-              <MapPin
-                aria-hidden="true"
-                className="size-5"
-                focusable="false"
+          {hasContactDetails && (
+            <div className="mt-10 space-y-4">
+              <ContactDetailRow
+                address
+                detail={content.location}
+                icon={MapPin}
               />
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-white">Location</p>
-              <address className="mt-1 not-italic text-body text-off-white/85">
-                Santa Maria, Bulacan, Philippines
-              </address>
+              <ContactDetailRow
+                detail={content.phone}
+                href={
+                  content.phone?.href ??
+                  (content.phone?.value
+                    ? `tel:${content.phone.value.replace(/[^\d+]/g, "")}`
+                    : undefined)
+                }
+                icon={Phone}
+              />
+              <ContactDetailRow
+                detail={content.email}
+                href={
+                  content.email?.href ??
+                  (content.email?.value
+                    ? `mailto:${content.email.value}`
+                    : undefined)
+                }
+                icon={Mail}
+              />
             </div>
-          </div>
+          )}
+
+          {socialLinks.length > 0 && (
+            <nav aria-label="Social media" className="mt-6">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                {socialLinks.map(({ label, href }) => (
+                  <li key={href}>
+                    <a
+                      className="text-sm font-medium text-off-white underline-offset-4 hover:underline"
+                      href={href}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
         </div>
 
-        <InquiryForm />
+        <InquiryForm services={services} config={formConfig} />
       </div>
     </section>
   );

@@ -1,21 +1,17 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-
-const services = [
-  "Solar Engineering and Design",
-  "Installation Supervision",
-  "Drone Mapping and Site Modeling",
-  "Maintenance and Technical Support",
-  "Performance Diagnostics",
-  "System Integration",
-  "Energy Assessment",
-];
+import type { SiteConfig } from "@/types/site";
 
 const controlClasses =
-  "mt-2 min-h-12 w-full rounded-xl border border-forest-green/20 bg-white px-4 py-3 text-body text-charcoal";
+  "mt-2 min-h-12 w-full rounded-xl border border-forest-green/20 bg-surface px-4 py-3 text-body text-charcoal";
 
-export default function InquiryForm() {
+type InquiryFormProps = {
+  services: SiteConfig["services"]["items"];
+  config: SiteConfig["inquiryForm"];
+};
+
+export default function InquiryForm({ services, config }: InquiryFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [formMessage, setFormMessage] = useState("");
 
@@ -25,16 +21,16 @@ export default function InquiryForm() {
     }
 
     setFormMessage(
-      "This form is not connected to an inquiry service, so your information has not been sent.",
+      config.validationMessage,
     );
   }
 
   return (
     <div className="rounded-3xl border border-forest-green/10 bg-off-white p-5 text-charcoal sm:p-8">
       <div className="mb-6">
-        <h3 className="text-title font-semibold">Project inquiry</h3>
+        <h3 className="text-title font-semibold">{config.heading}</h3>
         <p className="mt-2 text-sm text-charcoal/70">
-          Fields marked <span className="font-semibold">*</span> are required.
+          {config.requiredFieldsIntroduction}
         </p>
       </div>
 
@@ -50,15 +46,20 @@ export default function InquiryForm() {
               className="text-sm font-medium text-charcoal"
               htmlFor="inquiry-full-name"
             >
-              Full Name <span aria-hidden="true">*</span>
-              <span className="sr-only"> required</span>
+              {config.fields.fullName.label}
+              {config.fields.fullName.required && (
+                <>
+                  {" "}<span aria-hidden="true">*</span>
+                  <span className="sr-only"> required</span>
+                </>
+              )}
             </label>
             <input
               autoComplete="name"
               className={controlClasses}
               id="inquiry-full-name"
               name="fullName"
-              required
+              required={config.fields.fullName.required}
               type="text"
             />
           </div>
@@ -68,15 +69,20 @@ export default function InquiryForm() {
               className="text-sm font-medium text-charcoal"
               htmlFor="inquiry-contact-number"
             >
-              Contact Number <span aria-hidden="true">*</span>
-              <span className="sr-only"> required</span>
+              {config.fields.contactNumber.label}
+              {config.fields.contactNumber.required && (
+                <>
+                  {" "}<span aria-hidden="true">*</span>
+                  <span className="sr-only"> required</span>
+                </>
+              )}
             </label>
             <input
               autoComplete="tel"
               className={controlClasses}
               id="inquiry-contact-number"
               name="contactNumber"
-              required
+              required={config.fields.contactNumber.required}
               type="tel"
             />
           </div>
@@ -86,15 +92,20 @@ export default function InquiryForm() {
               className="text-sm font-medium text-charcoal"
               htmlFor="inquiry-location"
             >
-              Location <span aria-hidden="true">*</span>
-              <span className="sr-only"> required</span>
+              {config.fields.location.label}
+              {config.fields.location.required && (
+                <>
+                  {" "}<span aria-hidden="true">*</span>
+                  <span className="sr-only"> required</span>
+                </>
+              )}
             </label>
             <input
               autoComplete="address-level2"
               className={controlClasses}
               id="inquiry-location"
               name="location"
-              required
+              required={config.fields.location.required}
               type="text"
             />
           </div>
@@ -104,7 +115,10 @@ export default function InquiryForm() {
               className="text-sm font-medium text-charcoal"
               htmlFor="inquiry-property-type"
             >
-              Property Type <span className="font-normal text-charcoal/60">(optional)</span>
+              {config.fields.propertyType.label}{" "}
+              <span className="font-normal text-charcoal/60">
+                {config.fields.propertyType.optionalLabel}
+              </span>
             </label>
             <select
               className={controlClasses}
@@ -112,11 +126,12 @@ export default function InquiryForm() {
               id="inquiry-property-type"
               name="propertyType"
             >
-              <option value="">Select a property type</option>
-              <option value="Residential">Residential</option>
-              <option value="Commercial">Commercial</option>
-              <option value="Industrial">Industrial</option>
-              <option value="Other">Other</option>
+              <option value="">{config.propertyTypes.placeholder}</option>
+              {config.propertyTypes.options.map((propertyType) => (
+                <option key={propertyType} value={propertyType}>
+                  {propertyType}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -126,8 +141,10 @@ export default function InquiryForm() {
             className="text-sm font-medium text-charcoal"
             htmlFor="inquiry-service"
           >
-            Service Interested In{" "}
-            <span className="font-normal text-charcoal/60">(optional)</span>
+            {config.fields.service.label}{" "}
+            <span className="font-normal text-charcoal/60">
+              {config.fields.service.optionalLabel}
+            </span>
           </label>
           <select
             className={controlClasses}
@@ -135,10 +152,10 @@ export default function InquiryForm() {
             id="inquiry-service"
             name="service"
           >
-            <option value="">Select a service</option>
-            {services.map((service) => (
-              <option key={service} value={service}>
-                {service}
+            <option value="">{config.servicePlaceholder}</option>
+            {services.map(({ title }) => (
+              <option key={title} value={title}>
+                {title}
               </option>
             ))}
           </select>
@@ -149,7 +166,10 @@ export default function InquiryForm() {
             className="text-sm font-medium text-charcoal"
             htmlFor="inquiry-message"
           >
-            Message <span className="font-normal text-charcoal/60">(optional)</span>
+            {config.fields.message.label}{" "}
+            <span className="font-normal text-charcoal/60">
+              {config.fields.message.optionalLabel}
+            </span>
           </label>
           <textarea
             className={`${controlClasses} min-h-32 resize-y`}
@@ -159,10 +179,7 @@ export default function InquiryForm() {
           />
         </div>
 
-        <p className="text-sm text-charcoal/70">
-          This preview form validates required fields in your browser but does
-          not send inquiries.
-        </p>
+        <p className="text-sm text-charcoal/70">{config.previewDisclosure}</p>
 
         {formMessage && (
           <p className="text-sm font-medium text-charcoal" role="status">
@@ -175,7 +192,7 @@ export default function InquiryForm() {
           onClick={handleValidateInquiry}
           type="button"
         >
-          Send Inquiry
+          {config.submitLabel}
         </button>
       </form>
     </div>

@@ -1,16 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light;
+  color-scheme: var(--site-color-scheme, light);
 
-  --forest-green: #174d38;
-  --solar-gold: #d9a928;
-  --off-white: #f7f8f5;
-  --charcoal: #202923;
-  --white: #ffffff;
-
-  --background: var(--off-white);
-  --foreground: var(--charcoal);
+  --background: var(--site-background);
+  --foreground: var(--site-foreground);
   --font-body: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   --font-code: var(--font-geist-mono), monospace;
 
@@ -21,13 +15,17 @@
 }
 
 @theme inline {
-  --color-forest-green: var(--forest-green);
-  --color-solar-gold: var(--solar-gold);
-  --color-off-white: var(--off-white);
-  --color-charcoal: var(--charcoal);
-  --color-white: var(--white);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-primary: var(--site-primary);
+  --color-secondary: var(--site-accent);
+  --color-accent: var(--site-accent);
+  --color-background: var(--site-background);
+  --color-surface: var(--site-surface, var(--site-white));
+  --color-foreground: var(--site-foreground);
+  --color-white: var(--site-white);
+  --color-forest-green: var(--site-primary);
+  --color-solar-gold: var(--site-accent);
+  --color-off-white: var(--site-background);
+  --color-charcoal: var(--site-foreground);
   --font-sans: var(--font-body);
   --font-mono: var(--font-code);
   --text-display: clamp(2.75rem, 6vw, 4.5rem);
@@ -61,9 +59,9 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--charcoal);
+    outline: 3px solid var(--foreground);
     outline-offset: 3px;
-    box-shadow: 0 0 0 6px var(--off-white);
+    box-shadow: 0 0 0 6px var(--background);
   }
 }
 
@@ -111,30 +109,36 @@
   }
 
   .button-primary {
-    background-color: var(--forest-green);
-    color: var(--off-white);
+    background-color: var(--site-primary);
+    color: var(--site-background);
   }
 
   .button-primary:hover:not(:disabled, [aria-disabled="true"]) {
-    background-color: color-mix(in srgb, var(--forest-green), black 12%);
+    background-color: color-mix(in srgb, var(--site-primary), black 12%);
   }
 
   .button-accent {
-    background-color: var(--solar-gold);
-    color: var(--charcoal);
+    background-color: var(--site-accent);
+    color: var(--site-foreground);
   }
 
   .button-accent:hover:not(:disabled, [aria-disabled="true"]) {
-    background-color: color-mix(in srgb, var(--solar-gold), black 10%);
+    background-color: color-mix(in srgb, var(--site-accent), black 10%);
   }
 
   .button-secondary {
-    border-color: var(--forest-green);
+    border-color: var(--site-primary);
     background-color: transparent;
-    color: var(--forest-green);
+    color: var(--site-primary);
   }
 
   .button-secondary:hover:not(:disabled, [aria-disabled="true"]) {
-    background-color: color-mix(in srgb, var(--forest-green), transparent 94%);
+    background-color: color-mix(in srgb, var(--site-primary), transparent 94%);
+  }
+
+  .shadow-theme-soft {
+    box-shadow:
+      0 24px 70px -48px
+      color-mix(in srgb, var(--site-foreground) 55%, transparent);
   }
 }

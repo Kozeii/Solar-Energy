@@ -6,20 +6,55 @@ import HowItWorks from "@/components/landing/HowItWorks";
 import Navbar from "@/components/landing/Navbar";
 import Projects from "@/components/landing/Projects";
 import Services from "@/components/landing/Services";
+import { activeSiteConfig } from "@/config/active-site";
 
 export default function Home() {
+  const config = activeSiteConfig;
+  const renderedSectionIds = new Set([
+    "home",
+    "about",
+    "services",
+    "how-it-works",
+    "contact",
+  ]);
+  if (config.projects) {
+    renderedSectionIds.add("projects");
+  }
+
+  const isRenderedSectionHref = (href: string) =>
+    href.startsWith("#") && renderedSectionIds.has(href.slice(1));
+  const navigation = config.navigation.primary.filter(({ href }) =>
+    isRenderedSectionHref(href),
+  );
+  const headerCta = isRenderedSectionHref(config.navigation.headerCta.href)
+    ? config.navigation.headerCta
+    : undefined;
+
   return (
     <>
-      <Navbar />
+      <Navbar
+        identity={config.identity}
+        navigation={navigation}
+        cta={headerCta}
+      />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
-        <Services />
-        <About />
-        <Projects />
-        <HowItWorks />
-        <Contact />
+        <Hero content={config.hero} />
+        <Services content={config.services} />
+        <About content={config.about} />
+        <Projects content={config.projects} />
+        <HowItWorks content={config.customerJourney} />
+        <Contact
+          content={config.contact}
+          formConfig={config.inquiryForm}
+          services={config.services.items}
+        />
       </main>
-      <Footer />
+      <Footer
+        identity={config.identity}
+        content={config.footer}
+        contact={config.contact}
+        navigation={navigation}
+      />
     </>
   );
 }
