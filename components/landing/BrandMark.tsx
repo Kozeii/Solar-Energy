@@ -24,10 +24,10 @@ export default function BrandMark({
     <Image
       alt={identity.logo?.alt.trim() || `${identity.name} logo`}
       className={imageClassName}
-      height={72}
+      height={identity.logo?.height ?? 72}
       onError={() => setImageFailed(true)}
       src={logoSrc}
-      width={240}
+      width={identity.logo?.width ?? 240}
     />
   );
 }

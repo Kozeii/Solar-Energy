@@ -3,14 +3,23 @@ import type { SiteConfig } from "@/types/site";
 export const securedtekSolarConfig = {
   identity: {
     name: "Securedtek Solar PH",
-    tagline: "Unofficial website concept for prospect outreach.",
+    tagline: "Secure Your Energy. Empower Your Future.",
+    logo: {
+      src: "/clients/securedtek-solar-ph/images/securedtek-logo.jpg",
+      alt: "Securedtek Solar PH logo with solar panels, a lightning bolt, and the brand tagline",
+      width: 2048,
+      height: 2048,
+    },
+    navbar: {
+      wordmark: "Securedtek Solar PH",
+    },
   },
   theme: {
     colorScheme: "light",
     colors: {
       primary: "#10243A",
-      secondary: "#24496B",
-      accent: "#C7A45A",
+      secondary: "#2467A8",
+      accent: "#E87524",
       background: "#F4F6F8",
       surface: "#FFFFFF",
       foreground: "#172638",
@@ -73,8 +82,8 @@ export const securedtekSolarConfig = {
       accent: "homes and businesses.",
     },
     description:
-      "An unofficial concept for prospect outreach, not an authorized Securedtek website. Public announcements describe residential and commercial solar installations, hybrid systems, and battery storage; details remain unverified.",
-    location: "Public listing | Marilao, Bulacan",
+      "Secure Your Energy. Empower Your Future. This is an unofficial website concept for prospect outreach, not an authorized Securedtek website. Public announcements describe residential and commercial solar installations, hybrid systems, and battery storage; details remain unverified.",
+    location: "Marilao, Bulacan 3019",
     primaryCta: {
       label: "Explore solar services",
       href: "#services",
@@ -186,11 +195,26 @@ export const securedtekSolarConfig = {
     eyebrow: "Concept information",
     heading: "This preview does not contact Securedtek.",
     description:
-      "No official phone number, email address, or inquiry channel has been confirmed for this concept. The location below is based on a public listing and should be verified before publication. This preview form does not send or store information.",
+      "This is an unofficial website concept. The contact details below were provided for this concept and should be confirmed directly before publication. This preview form does not send or store information.",
     location: {
-      label: "Publicly listed location",
-      value: "Marilao, Bulacan, Philippines (verify before publication)",
+      label: "Location",
+      value: "Marilao, Bulacan 3019",
     },
+    phone: {
+      label: "Phone",
+      value: "0917 682 3210",
+    },
+    email: {
+      label: "Email",
+      value: "securedteksolarphilips@gmail.com",
+      href: "mailto:securedteksolarphilips@gmail.com",
+    },
+    socialLinks: [
+      {
+        label: "Instagram @securedteksolarph",
+        href: "https://www.instagram.com/securedteksolarph/",
+      },
+    ],
   },
   inquiryForm: {
     heading: "Preview-only inquiry form",
@@ -216,7 +240,7 @@ export const securedtekSolarConfig = {
   },
   footer: {
     navigationHeading: "Explore this concept",
-    contactHeading: "Public listing",
+    contactHeading: "Contact details",
     copyrightText:
       "Unofficial website concept for prospect outreach. Not an authorized Securedtek Solar PH website.",
   },

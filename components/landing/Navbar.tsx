@@ -57,7 +57,7 @@ function ConfiguredBranding({
     <span className="flex min-w-0 items-center gap-2 sm:gap-3">
       {logoSrc && !imageFailed && (
         <Image
-          alt=""
+          alt={identity.logo?.alt.trim() || `${identity.name} logo`}
           className="size-10 shrink-0 object-contain sm:size-11"
           height={72}
           onError={() => setImageFailed(true)}

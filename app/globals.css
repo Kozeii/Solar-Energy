@@ -157,15 +157,17 @@
 }
 
 html[data-site-variant="securedtek"] {
+  --site-brand-green: #328249;
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
 }
 
-html[data-site-variant="securedtek"] header {
+html[data-site-variant="securedtek"] body > header {
   position: sticky;
   top: 0;
+  z-index: 30;
   border-bottom-color: color-mix(in srgb, var(--site-primary) 12%, transparent);
-  background-color: color-mix(in srgb, var(--site-background) 94%, transparent);
+  background-color: var(--site-background);
   backdrop-filter: blur(14px);
 }
 
@@ -244,6 +246,15 @@ html[data-site-variant="securedtek"] #services ul > li {
     border-color 180ms ease,
     box-shadow 180ms ease,
     transform 180ms ease;
+}
+
+html[data-site-variant="securedtek"] #services ul > li:nth-child(4n + 3) {
+  border-top-color: color-mix(in srgb, var(--site-brand-green) 82%, white);
+}
+
+html[data-site-variant="securedtek"] #services ul > li:nth-child(4n + 3) > span {
+  background: color-mix(in srgb, var(--site-brand-green) 15%, white);
+  color: var(--site-brand-green);
 }
 
 html[data-site-variant="securedtek"] #services ul > li:hover {
