@@ -5,6 +5,7 @@ const expectedSiteNames = {
   bella: "Bella Energy Solar",
   rta: "RTA Aircon & Solar Energy Services",
   suncrest: "Suncrest Solar Solutions",
+  securedtek: "Securedtek Solar PH",
 };
 
 const variant = process.env.SITE_VARIANT;

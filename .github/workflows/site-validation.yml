@@ -22,6 +22,7 @@ jobs:
           - bella
           - rta
           - suncrest
+          - securedtek
     env:
       SITE_VARIANT: ${{ matrix.site_variant }}
     steps:

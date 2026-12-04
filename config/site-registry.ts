@@ -1,5 +1,6 @@
 import { bellaEnergySolarConfig } from "@/config/site";
 import { rtaSolarConfig } from "@/config/rta";
+import { securedtekSolarConfig } from "@/config/securedtek";
 import { suncrestSolarSolutionsConfig } from "@/config/suncrest";
 import type { SiteConfig } from "@/types/site";
 
@@ -7,6 +8,7 @@ export const siteRegistry = {
   bella: bellaEnergySolarConfig,
   rta: rtaSolarConfig,
   suncrest: suncrestSolarSolutionsConfig,
+  securedtek: securedtekSolarConfig,
 } satisfies Record<string, SiteConfig>;
 
 export type SiteVariant = keyof typeof siteRegistry;
