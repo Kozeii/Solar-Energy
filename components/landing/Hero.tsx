@@ -16,7 +16,7 @@ function SolarPhoto({ image }: { image: SiteImage }) {
             src={image.src}
             alt={image.alt}
             fill
-            preload
+            fetchPriority="high"
             sizes="(max-width: 1023px) 100vw, (max-width: 1280px) 50vw, 640px"
             className="object-cover"
           />

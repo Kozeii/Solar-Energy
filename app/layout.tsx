@@ -176,6 +176,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={siteConfig.seo.language}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-site-variant={process.env.SITE_VARIANT}
       style={themeStyle}
     >
       <body className="min-h-full flex flex-col">{children}</body>

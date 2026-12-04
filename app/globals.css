@@ -156,6 +156,202 @@
   }
 }
 
+html[data-site-variant="securedtek"] {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+html[data-site-variant="securedtek"] header {
+  position: sticky;
+  top: 0;
+  border-bottom-color: color-mix(in srgb, var(--site-primary) 12%, transparent);
+  background-color: color-mix(in srgb, var(--site-background) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+html[data-site-variant="securedtek"] #home {
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      color-mix(in srgb, var(--site-accent) 9%, transparent),
+      transparent 28rem
+    ),
+    var(--site-background);
+}
+
+html[data-site-variant="securedtek"] #home .site-container > div > p:first-child {
+  max-width: 100%;
+  align-items: flex-start;
+  border-color: color-mix(in srgb, var(--site-accent) 55%, white);
+  border-radius: var(--site-radius-md);
+  background: white;
+  color: var(--site-secondary);
+  font-size: 0.75rem;
+  letter-spacing: 0.045em;
+  line-height: 1.5;
+}
+
+html[data-site-variant="securedtek"] #home h1 {
+  max-width: 16ch;
+  font-weight: 600;
+}
+
+html[data-site-variant="securedtek"] #home h1 > span {
+  color: var(--site-secondary);
+}
+
+html[data-site-variant="securedtek"] #home h1 > span::after {
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  margin-top: 1rem;
+  background: var(--site-accent);
+  content: "";
+}
+
+html[data-site-variant="securedtek"] #home figure > div {
+  border-color: color-mix(in srgb, var(--site-primary) 12%, transparent);
+  border-radius: var(--site-radius-xl);
+  box-shadow: var(--site-shadow-soft);
+}
+
+html[data-site-variant="securedtek"] #home figure > div > div {
+  border-radius: var(--site-radius-md);
+}
+
+html[data-site-variant="securedtek"] #home figcaption {
+  color: color-mix(in srgb, var(--site-foreground) 72%, white);
+  letter-spacing: 0.02em;
+}
+
+html[data-site-variant="securedtek"] #services {
+  background: var(--site-background);
+}
+
+html[data-site-variant="securedtek"] #services ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+html[data-site-variant="securedtek"] #services ul > li {
+  border: 1px solid color-mix(in srgb, var(--site-primary) 12%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--site-accent) 82%, white);
+  border-radius: var(--site-radius-lg);
+  background: var(--site-surface);
+  box-shadow: 0 18px 36px -34px rgba(16, 36, 58, 0.6);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+html[data-site-variant="securedtek"] #services ul > li:hover {
+  border-color: color-mix(in srgb, var(--site-accent) 54%, white);
+  box-shadow: 0 22px 40px -34px rgba(16, 36, 58, 0.7);
+  transform: translateY(-2px);
+}
+
+html[data-site-variant="securedtek"] #services ul > li > span {
+  border-radius: var(--site-radius-md);
+  background: color-mix(in srgb, var(--site-accent) 18%, white);
+  color: var(--site-primary);
+}
+
+html[data-site-variant="securedtek"] #services ul > li h3 {
+  max-width: 22ch;
+}
+
+html[data-site-variant="securedtek"] #about {
+  border-block: 1px solid color-mix(in srgb, var(--site-primary) 8%, transparent);
+  background: color-mix(in srgb, var(--site-background) 76%, white);
+}
+
+html[data-site-variant="securedtek"] #about .site-container > div {
+  max-width: 68rem;
+  margin-inline: auto;
+  border-inline-start: 3px solid var(--site-accent);
+  background: var(--site-surface);
+  box-shadow: 0 20px 46px -42px rgba(16, 36, 58, 0.48);
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+html[data-site-variant="securedtek"] #about ul li > span {
+  border-radius: 0;
+}
+
+html[data-site-variant="securedtek"] #how-it-works {
+  background: var(--site-surface);
+}
+
+html[data-site-variant="securedtek"] #how-it-works .relative > span[aria-hidden="true"] {
+  background: color-mix(in srgb, var(--site-accent) 64%, white);
+}
+
+html[data-site-variant="securedtek"] #how-it-works ol > li {
+  border-top: 1px solid color-mix(in srgb, var(--site-primary) 14%, transparent);
+  padding-top: 1.5rem;
+}
+
+html[data-site-variant="securedtek"] #how-it-works ol > li > span:not([aria-hidden="true"]) {
+  border-color: color-mix(in srgb, var(--site-accent) 65%, white);
+  background: var(--site-surface);
+}
+
+html[data-site-variant="securedtek"] #how-it-works ol > li > div > span:first-child {
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+html[data-site-variant="securedtek"] #contact {
+  background: var(--site-primary);
+}
+
+html[data-site-variant="securedtek"] #contact .site-container > div:nth-child(2) {
+  border-color: color-mix(in srgb, white 24%, transparent);
+  border-radius: var(--site-radius-lg);
+  box-shadow: 0 28px 60px -42px rgba(0, 0, 0, 0.48);
+}
+
+html[data-site-variant="securedtek"] #contact input,
+html[data-site-variant="securedtek"] #contact select,
+html[data-site-variant="securedtek"] #contact textarea {
+  border-color: color-mix(in srgb, var(--site-primary) 22%, white);
+  border-radius: var(--site-radius-md);
+}
+
+html[data-site-variant="securedtek"] #contact input:focus-visible,
+html[data-site-variant="securedtek"] #contact select:focus-visible,
+html[data-site-variant="securedtek"] #contact textarea:focus-visible {
+  outline-color: var(--site-accent);
+}
+
+html[data-site-variant="securedtek"] footer {
+  border-top: 2px solid color-mix(in srgb, var(--site-accent) 74%, transparent);
+  background: color-mix(in srgb, var(--site-primary) 88%, black);
+}
+
+html[data-site-variant="securedtek"] .button {
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 39.999rem) {
+  html[data-site-variant="securedtek"] #services ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-site-variant="securedtek"] #about .site-container > div {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-site-variant="securedtek"] {
+    scroll-behavior: auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

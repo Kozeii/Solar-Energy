@@ -8,13 +8,50 @@ export const securedtekSolarConfig = {
   theme: {
     colorScheme: "light",
     colors: {
-      primary: "#102A46",
-      secondary: "#1D4B75",
-      accent: "#D8AC4B",
-      background: "#F7F9FC",
+      primary: "#10243A",
+      secondary: "#24496B",
+      accent: "#C7A45A",
+      background: "#F4F6F8",
       surface: "#FFFFFF",
-      foreground: "#182637",
+      foreground: "#172638",
       white: "#FFFFFF",
+    },
+    designTokens: {
+      layout: {
+        pageGutter: "clamp(1.25rem, 4vw, 2.25rem)",
+        contentWidth: "76rem",
+        readingWidth: "48rem",
+        sectionSpacing: "clamp(4.5rem, 8vw, 7.25rem)",
+        heroContentWidth: "78rem",
+      },
+      typography: {
+        sizes: {
+          display: "clamp(3rem, 6vw, 5rem)",
+          heading: "clamp(2rem, 4vw, 3.125rem)",
+          title: "clamp(1.25rem, 2vw, 1.625rem)",
+          body: "1.0625rem",
+          small: "0.875rem",
+        },
+        lineHeights: {
+          display: 1.04,
+          heading: 1.12,
+          title: 1.28,
+          body: 1.65,
+          small: 1.5,
+        },
+      },
+      radii: {
+        sm: "0.25rem",
+        md: "0.375rem",
+        lg: "0.5rem",
+        xl: "0.75rem",
+        "2xl": "1rem",
+        "3xl": "1.25rem",
+        button: "0.375rem",
+      },
+      effects: {
+        softShadow: "0 24px 60px -45px rgba(16, 36, 58, 0.36)",
+      },
     },
   },
   navigation: {
@@ -32,19 +69,24 @@ export const securedtekSolarConfig = {
   },
   hero: {
     heading: {
-      primary: "Solar for homes and businesses.",
-      accent: "A concept built on public information.",
+      primary: "Solar for",
+      accent: "homes and businesses.",
     },
     description:
-      "An unofficial website concept for prospect outreach. Public announcements describe residential and commercial solar installations, hybrid systems, and battery storage; current offerings and details have not been independently verified.",
-    location: "Marilao, Bulacan, Philippines (public listing; verify before publication)",
+      "An unofficial concept for prospect outreach, not an authorized Securedtek website. Public announcements describe residential and commercial solar installations, hybrid systems, and battery storage; details remain unverified.",
+    location: "Public listing | Marilao, Bulacan",
     primaryCta: {
-      label: "Explore publicly described services",
+      label: "Explore solar services",
       href: "#services",
     },
     secondaryCta: {
       label: "About this concept",
       href: "#about",
+    },
+    image: {
+      src: "/clients/securedtek-solar-ph/images/solar-system-concept.svg",
+      alt: "Illustrative solar panel and battery system diagram, not a Securedtek installation",
+      caption: "Illustrative concept only. Not a Securedtek installation.",
     },
   },
   about: {
@@ -65,7 +107,7 @@ export const securedtekSolarConfig = {
     },
   },
   services: {
-    heading: "Publicly described solar activities",
+    heading: "Publicly described solar services",
     introduction:
       "The categories below reflect public announcements only. Specific services, equipment, availability, service areas, and technical details require confirmation before publication.",
     items: [
