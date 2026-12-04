@@ -171,6 +171,10 @@ html[data-site-variant="securedtek"] body > header {
   backdrop-filter: blur(14px);
 }
 
+html[data-site-variant="securedtek"] body > header nav[aria-label="Mobile navigation"] {
+  max-width: calc(100vw - 3rem);
+}
+
 html[data-site-variant="securedtek"] #home {
   background:
     radial-gradient(
@@ -319,6 +323,15 @@ html[data-site-variant="securedtek"] #contact {
   background: var(--site-primary);
 }
 
+html[data-site-variant="securedtek"] #contact a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+html[data-site-variant="securedtek"] #contact select {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 html[data-site-variant="securedtek"] #contact .site-container > div:nth-child(2) {
   border-color: color-mix(in srgb, white 24%, transparent);
   border-radius: var(--site-radius-lg);
@@ -354,6 +367,31 @@ html[data-site-variant="securedtek"] .button {
 
   html[data-site-variant="securedtek"] #about .site-container > div {
     padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  html[data-site-variant="securedtek"] body > header > .site-container > a[aria-label="Securedtek Solar PH home"] > span {
+    gap: 0.4375rem;
+  }
+}
+
+@media (max-width: 21.25rem) {
+  html[data-site-variant="securedtek"] body > header > .site-container {
+    gap: 0.25rem;
+  }
+
+  html[data-site-variant="securedtek"] body > header > .site-container > a[aria-label="Securedtek Solar PH home"] > span {
+    gap: 0.25rem;
+  }
+
+  html[data-site-variant="securedtek"] body > header > .site-container > a[aria-label="Securedtek Solar PH home"] > span > img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  html[data-site-variant="securedtek"] body > header > .site-container > details > summary {
+    padding-inline: 0.625rem;
   }
 }
 
