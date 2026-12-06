@@ -154,6 +154,64 @@
       0 24px 70px -48px color-mix(in srgb, var(--site-foreground) 55%, transparent)
     );
   }
+
+  #how-it-works header p:last-child {
+    white-space: pre-line;
+  }
+
+  #how-it-works ol {
+    border-top: 1px solid color-mix(in srgb, var(--site-primary) 18%, transparent);
+  }
+
+  #how-it-works ol > li {
+    border-bottom: 1px solid color-mix(in srgb, var(--site-primary) 16%, transparent);
+    padding: 1.75rem 0;
+  }
+
+  #how-it-works ol > li h3 {
+    max-width: 22ch;
+  }
+
+  #how-it-works ol > li p {
+    max-width: 34ch;
+  }
+}
+
+@media (min-width: 48rem) {
+  #how-it-works ol > li:nth-child(odd) {
+    border-right: 1px solid color-mix(in srgb, var(--site-primary) 16%, transparent);
+    padding-right: 2rem;
+  }
+
+  #how-it-works ol > li:nth-child(even) {
+    padding-left: 2rem;
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 79.999rem) {
+  html[data-site-variant="amgarcia"] #how-it-works ol > li:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 2rem);
+    justify-self: center;
+    border-right: 0;
+    padding-right: 0;
+  }
+}
+
+@media (min-width: 80rem) {
+  #how-it-works ol > li {
+    border-right: 1px solid color-mix(in srgb, var(--site-primary) 16%, transparent);
+    padding: 2rem 1.5rem;
+  }
+
+  #how-it-works ol > li:first-child {
+    padding-left: 0;
+  }
+
+  #how-it-works ol > li:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
 }
 
 html[data-site-variant="securedtek"] {
@@ -299,26 +357,6 @@ html[data-site-variant="securedtek"] #how-it-works {
   background: var(--site-surface);
 }
 
-html[data-site-variant="securedtek"] #how-it-works .relative > span[aria-hidden="true"] {
-  background: color-mix(in srgb, var(--site-accent) 64%, white);
-}
-
-html[data-site-variant="securedtek"] #how-it-works ol > li {
-  border-top: 1px solid color-mix(in srgb, var(--site-primary) 14%, transparent);
-  padding-top: 1.5rem;
-}
-
-html[data-site-variant="securedtek"] #how-it-works ol > li > span:not([aria-hidden="true"]) {
-  border-color: color-mix(in srgb, var(--site-accent) 65%, white);
-  background: var(--site-surface);
-}
-
-html[data-site-variant="securedtek"] #how-it-works ol > li > div > span:first-child {
-  font-family: var(--font-body);
-  font-weight: 500;
-  letter-spacing: -0.04em;
-}
-
 html[data-site-variant="securedtek"] #contact {
   background: var(--site-primary);
 }
@@ -409,5 +447,330 @@ html[data-site-variant="securedtek"] .button {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+html[data-site-variant="amgarcia"] {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+html[data-site-variant="amgarcia"] body > header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom-color: color-mix(in srgb, var(--site-accent) 36%, transparent);
+  background: color-mix(in srgb, var(--site-background) 94%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+html[data-site-variant="amgarcia"] #home {
+  background: var(--site-primary);
+}
+
+html[data-site-variant="amgarcia"] #home .hero-background-image {
+  z-index: -2;
+  object-position: 62% center;
+}
+
+html[data-site-variant="amgarcia"] #home .hero-background-overlay {
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 32, 57, 0.96) 0%,
+      rgba(16, 32, 57, 0.88) 38%,
+      rgba(16, 32, 57, 0.42) 68%,
+      rgba(16, 32, 57, 0.16) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 32, 57, 0.12) 0%,
+      transparent 48%,
+      rgba(16, 32, 57, 0.34) 100%
+    );
+}
+
+html[data-site-variant="amgarcia"] #home .hero-background-image {
+  opacity: 0.92;
+}
+
+html[data-site-variant="amgarcia"] #home .site-container > div:first-child {
+  max-width: 45rem;
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+html[data-site-variant="amgarcia"] #home .site-container > div > p:not(:first-child) {
+  color: color-mix(in srgb, var(--site-white) 86%, transparent);
+}
+
+html[data-site-variant="amgarcia"] #home .site-container > div > p:first-child {
+  border-color: color-mix(in srgb, var(--site-accent) 72%, transparent);
+  background: color-mix(in srgb, var(--site-primary) 72%, transparent);
+  color: var(--site-white);
+  backdrop-filter: blur(8px);
+}
+
+html[data-site-variant="amgarcia"] #home .button-secondary {
+  border-color: color-mix(in srgb, var(--site-accent) 82%, white);
+  color: var(--site-white);
+}
+
+html[data-site-variant="amgarcia"] #home h1,
+html[data-site-variant="amgarcia"] #home > .site-container > div > p:not(:first-child) {
+  color: var(--site-white);
+}
+
+html[data-site-variant="amgarcia"] #home h1,
+html[data-site-variant="amgarcia"] #about h2,
+html[data-site-variant="amgarcia"] #services h2,
+html[data-site-variant="amgarcia"] #projects h2,
+html[data-site-variant="amgarcia"] #contact h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+html[data-site-variant="amgarcia"] #home h1 > span {
+  color: var(--site-accent);
+}
+
+html[data-site-variant="amgarcia"] #home .site-container > div > p:first-child {
+  border-color: color-mix(in srgb, var(--site-accent) 65%, transparent);
+  border-radius: var(--site-radius-sm);
+  background: color-mix(in srgb, var(--site-primary) 88%, white);
+  color: var(--site-white);
+  letter-spacing: 0.06em;
+}
+
+html[data-site-variant="amgarcia"] #home .button-primary,
+html[data-site-variant="amgarcia"] .button-primary {
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-primary);
+}
+
+html[data-site-variant="amgarcia"] #home .button-primary:hover,
+html[data-site-variant="amgarcia"] .button-primary:hover {
+  background: color-mix(in srgb, var(--site-accent), white 12%);
+}
+
+html[data-site-variant="amgarcia"] #home .button-secondary {
+  border-color: color-mix(in srgb, white 48%, transparent);
+  color: var(--site-white);
+}
+
+html[data-site-variant="amgarcia"] #home .button-secondary:hover {
+  background: color-mix(in srgb, white 10%, transparent);
+}
+
+html[data-site-variant="amgarcia"] #services,
+html[data-site-variant="amgarcia"] #how-it-works {
+  background: var(--site-background);
+}
+
+html[data-site-variant="amgarcia"] #services ul {
+  gap: 1rem;
+}
+
+html[data-site-variant="amgarcia"] #services ul > li {
+  border: 1px solid color-mix(in srgb, var(--site-primary) 12%, transparent);
+  border-top: 2px solid color-mix(in srgb, var(--site-accent) 76%, white);
+  border-radius: var(--site-radius-md);
+  background: var(--site-surface);
+  box-shadow: none;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+html[data-site-variant="amgarcia"] #services ul > li:hover {
+  border-color: color-mix(in srgb, var(--site-accent) 64%, white);
+  transform: translateY(-2px);
+}
+
+html[data-site-variant="amgarcia"] #services ul > li > span {
+  border-radius: var(--site-radius-sm);
+  background: color-mix(in srgb, var(--site-accent) 16%, white);
+  color: var(--site-primary);
+}
+
+html[data-site-variant="amgarcia"] #about {
+  border-block: 1px solid color-mix(in srgb, var(--site-primary) 10%, transparent);
+}
+
+html[data-site-variant="amgarcia"] #about.about-section--background {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--site-primary);
+}
+
+html[data-site-variant="amgarcia"] #about.about-section--background > .site-container {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-site-variant="amgarcia"] #about.about-section--background > .site-container > div:first-child {
+  max-width: 48rem;
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+
+html[data-site-variant="amgarcia"] #about .about-background {
+  z-index: 0;
+}
+
+html[data-site-variant="amgarcia"] #about .about-background-image {
+  object-position: 58% center;
+}
+
+html[data-site-variant="amgarcia"] #about .about-background::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 32, 57, 0.96) 0%,
+      rgba(16, 32, 57, 0.88) 42%,
+      rgba(16, 32, 57, 0.54) 72%,
+      rgba(16, 32, 57, 0.38) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 32, 57, 0.14) 0%,
+      transparent 46%,
+      rgba(16, 32, 57, 0.42) 100%
+    );
+  content: "";
+}
+
+html[data-site-variant="amgarcia"] #about ul li > span {
+  border-radius: 0;
+  background: var(--site-accent);
+}
+
+html[data-site-variant="amgarcia"] #about.about-section--background > .site-container > div:first-child > p:first-child {
+  color: var(--site-accent);
+}
+
+html[data-site-variant="amgarcia"] #about.about-section--background h2,
+html[data-site-variant="amgarcia"] #about.about-section--background h3,
+html[data-site-variant="amgarcia"] #about.about-section--background > .site-container > div:first-child > p:nth-of-type(2),
+html[data-site-variant="amgarcia"] #about.about-section--background li {
+  color: var(--site-white);
+}
+
+html[data-site-variant="amgarcia"] #about.about-section--background li > span {
+  background: var(--site-accent);
+}
+
+html[data-site-variant="amgarcia"] #projects {
+  background: var(--site-surface);
+}
+
+html[data-site-variant="amgarcia"] #projects article {
+  border-color: color-mix(in srgb, var(--site-accent) 45%, transparent);
+  border-radius: var(--site-radius-md);
+  background: var(--site-background);
+}
+
+html[data-site-variant="amgarcia"] #projects article h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+html[data-site-variant="amgarcia"] #contact {
+  background: var(--site-primary);
+}
+
+html[data-site-variant="amgarcia"] #contact a[href^="mailto:"] {
+  overflow-wrap: anywhere;
+}
+
+html[data-site-variant="amgarcia"] #contact .site-container > div:nth-child(2) {
+  border-color: color-mix(in srgb, var(--site-accent) 54%, transparent);
+  border-radius: var(--site-radius-md);
+}
+
+html[data-site-variant="amgarcia"] #contact input,
+html[data-site-variant="amgarcia"] #contact select,
+html[data-site-variant="amgarcia"] #contact textarea {
+  border-color: color-mix(in srgb, var(--site-accent) 42%, white);
+  border-radius: var(--site-radius-sm);
+  background: var(--site-surface);
+}
+
+html[data-site-variant="amgarcia"] :focus-visible {
+  outline-color: var(--site-accent);
+}
+
+html[data-site-variant="amgarcia"] footer {
+  border-top: 2px solid color-mix(in srgb, var(--site-accent) 72%, transparent);
+}
+
+html[data-site-variant="amgarcia"] .button {
+  letter-spacing: 0.025em;
+}
+
+@media (min-width: 64rem) {
+  html[data-site-variant="amgarcia"] #home {
+    padding-block: clamp(2.5rem, 5vh, 4rem);
+  }
+
+  html[data-site-variant="amgarcia"] #home .site-container > div:first-child {
+    max-width: 56rem;
+    padding-block: clamp(1.5rem, 4vh, 2.5rem);
+  }
+
+  html[data-site-variant="amgarcia"] #home h1 {
+    max-width: 20ch;
+    font-size: clamp(4.25rem, 5.5vw, 5.25rem);
+  }
+}
+
+@media (max-width: 39.999rem) {
+  html[data-site-variant="amgarcia"] #services ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-site-variant="amgarcia"] #about .about-background-image {
+    object-position: 64% center;
+  }
+
+  html[data-site-variant="amgarcia"] #about .about-background::after {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(16, 32, 57, 0.76) 0%,
+        rgba(16, 32, 57, 0.9) 54%,
+        rgba(16, 32, 57, 0.94) 100%
+      );
+  }
+
+  html[data-site-variant="amgarcia"] #home .hero-background-image {
+    object-position: 64% center;
+  }
+
+  html[data-site-variant="amgarcia"] #home .hero-background-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(16, 32, 57, 0.78) 0%,
+        rgba(16, 32, 57, 0.88) 58%,
+        rgba(16, 32, 57, 0.74) 100%
+      );
+  }
+
+  html[data-site-variant="amgarcia"] #home .site-container > div:first-child {
+    max-width: 34rem;
+    padding-block: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-site-variant="amgarcia"] {
+    scroll-behavior: auto;
   }
 }

@@ -2,11 +2,11 @@
 
 This guide covers the path from an approved prospect through research, configuration, QA, deployment, and handoff. It applies to the shared Solar-Energy repository; it does not authorize publishing claims, using assets, creating Vercel projects, or contacting a prospect without the appropriate approval.
 
-For framework setup and the complete `SiteConfig` reference, see the [README](../README.md). The source of truth for the configuration shape is [`types/site.ts`](../types/site.ts); the current examples are [`config/site.ts`](../config/site.ts), [`config/rta.ts`](../config/rta.ts), [`config/suncrest.ts`](../config/suncrest.ts), and [`config/securedtek.ts`](../config/securedtek.ts). Suncrest is a fictional demo, not a prospect or client. Securedtek is an unofficial concept for prospect outreach, not an authorized company website.
+For framework setup and the complete `SiteConfig` reference, see the [README](../README.md). The source of truth for the configuration shape is [`types/site.ts`](../types/site.ts); the current examples are [`config/site.ts`](../config/site.ts), [`config/amgarcia.ts`](../config/amgarcia.ts), [`config/rta.ts`](../config/rta.ts), [`config/suncrest.ts`](../config/suncrest.ts), and [`config/securedtek.ts`](../config/securedtek.ts). Suncrest is a fictional demo, not a prospect or client. Securedtek is an unofficial concept for prospect outreach, not an authorized company website.
 
 ## What is automated
 
-The GitHub Actions workflow at [`.github/workflows/site-validation.yml`](../.github/workflows/site-validation.yml) runs on pull requests to `main` and pushes to `main`. For `bella`, `rta`, `suncrest`, and `securedtek`, it runs TypeScript, lint, a production build, and the [homepage identity checker](../scripts/check-homepage-identity.mjs). These checks catch type/build errors and a mismatch between the selected variant and generated homepage identity.
+The GitHub Actions workflow at [`.github/workflows/site-validation.yml`](../.github/workflows/site-validation.yml) runs on pull requests to `main` and pushes to `main`. For `bella`, `amgarcia`, `rta`, `suncrest`, and `securedtek`, it runs TypeScript, lint, a production build, and the [homepage identity checker](../scripts/check-homepage-identity.mjs). These checks catch type/build errors and a mismatch between the selected variant and generated homepage identity.
 
 The workflow does **not** verify research, business claims, consent or image rights, responsive appearance, accessibility in a browser, Vercel settings/domains, deployment identity at a live URL, or client approval. Those remain review tasks.
 
@@ -160,7 +160,7 @@ The repository does not contain Vercel project IDs/settings, and this workflow c
 - Promote through the same client's project and verify the resulting Production URL and deployment commit. Record the URL, commit, selected variant, and approver in the normal project handoff record.
 - If the wrong identity appears, stop promotion. Check the project's Production/Preview `SITE_VARIANT` and redeploy after correcting it; do not point another client's domain at the deployment.
 
-After a shared-code change, each connected Vercel project may build the same commit independently using its own project-scoped variant. The CI matrix catches configuration build and identity regressions for all four registered variants, but it does not replace a Preview review in each affected project.
+After a shared-code change, each connected Vercel project may build the same commit independently using its own project-scoped variant. The CI matrix catches configuration build and identity regressions for all five registered variants, but it does not replace a Preview review in each affected project.
 
 ## 9. Client handoff and initial outreach
 

@@ -1,29 +1,19 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  MapPinned,
-  MessageCircle,
-  PanelsTopLeft,
-  Wrench,
-  type LucideIcon,
 } from "lucide-react";
+import type { CSSProperties } from "react";
 import type { SiteConfig } from "@/types/site";
-
-const stepIcons: Record<
-  SiteConfig["customerJourney"]["steps"][number]["icon"],
-  LucideIcon
-> = {
-  MapPinned,
-  MessageCircle,
-  PanelsTopLeft,
-  Wrench,
-};
 
 type HowItWorksProps = {
   content: SiteConfig["customerJourney"];
 };
 
 export default function HowItWorks({ content }: HowItWorksProps) {
+  const journeyStyle = {
+    "--journey-columns": content.steps.length,
+  } as CSSProperties;
+
   return (
     <section
       id="how-it-works"
@@ -48,36 +38,19 @@ export default function HowItWorks({ content }: HowItWorksProps) {
           </p>
         </header>
 
-        <div className="relative mt-12">
-          <span
-            aria-hidden="true"
-            className="absolute left-[11.5%] right-[11.5%] top-7 hidden h-px bg-primary/20 xl:block"
-          />
-          <ol className="grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-10 md:gap-y-12 xl:grid-cols-4 xl:gap-8">
-            {content.steps.map((step, index) => {
-              const Icon = stepIcons[step.icon];
-
+        <div className="mt-12">
+          <ol
+            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[repeat(var(--journey-columns),minmax(0,1fr))]"
+            style={journeyStyle}
+          >
+            {content.steps.map((step) => {
               return (
                 <li
-                  className="relative min-w-0 pl-16 text-foreground md:pl-0 xl:text-center"
+                  className="min-w-0 text-foreground"
                   key={step.number}
                 >
-                  {index < content.steps.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-[-3.5rem] left-6 top-6 w-px bg-primary/20 md:hidden"
-                    />
-                  )}
-                  <span className="absolute left-0 top-0 z-10 flex size-12 items-center justify-center rounded-full border border-primary/15 bg-surface text-primary md:static md:mb-5 md:size-14 xl:mx-auto">
-                    <Icon
-                      aria-hidden="true"
-                      className="size-5"
-                      focusable="false"
-                      strokeWidth={1.75}
-                    />
-                  </span>
-                  <div className="mt-1 flex items-baseline gap-3 md:mt-0 xl:justify-center">
-                    <span className="font-mono text-4xl font-semibold leading-none text-primary">
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-4xl font-semibold leading-none text-primary">
                       {step.number}
                     </span>
                     <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">

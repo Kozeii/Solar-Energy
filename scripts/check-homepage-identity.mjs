@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 const expectedSiteNames = {
   bella: "Bella Energy Solar",
+  amgarcia: "AMGarcia Architectural Design Studio",
   rta: "RTA Aircon & Solar Energy Services",
   suncrest: "Suncrest Solar Solutions",
   securedtek: "Securedtek Solar PH",

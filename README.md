@@ -1,8 +1,8 @@
-# Solar Energy Business Landing Page Template
+# Multi-Site Business Landing Pages
 
-A responsive, single-page website template for solar businesses. Business identity, page copy, services, contact information, brand colors, navigation, and SEO metadata are managed through a typed site configuration.
+A set of responsive, single-page business websites sharing one Next.js application. Business identity, page copy, services, contact information, brand colors, navigation, and SEO metadata are managed through typed site configurations.
 
-The repository includes Bella Energy Solar, a separate RTA Solar prospect configuration, a fictional Suncrest template demo, and an unofficial Securedtek Solar PH concept for prospect outreach. Every build requires `SITE_VARIANT` to select `bella`, `rta`, `suncrest`, or `securedtek`. Missing or unsupported values stop the build instead of silently selecting the wrong business.
+The repository includes Bella Energy Solar, AMGarcia Architectural Design Studio, a separate RTA Solar prospect configuration, a fictional Suncrest template demo, and an unofficial Securedtek Solar PH concept for prospect outreach. Every build requires `SITE_VARIANT` to select `bella`, `amgarcia`, `rta`, `suncrest`, or `securedtek`. Missing or unsupported values stop the build instead of silently selecting the wrong business.
 
 ## Technology
 
@@ -20,7 +20,7 @@ The repository includes Bella Energy Solar, a separate RTA Solar prospect config
 
 ### Install and run locally
 
-Set `SITE_VARIANT` before starting the development server. Choose exactly one of `bella`, `rta`, `suncrest`, or `securedtek`; an unset or unsupported value stops the app with an error.
+Set `SITE_VARIANT` before starting the development server. Choose exactly one of `bella`, `amgarcia`, `rta`, `suncrest`, or `securedtek`; an unset or unsupported value stops the app with an error.
 
 Install dependencies:
 
@@ -41,7 +41,7 @@ Start the server in a Unix-like terminal:
 SITE_VARIANT=bella npm run dev
 ```
 
-Replace `bella` with `rta`, `suncrest`, or `securedtek` to run the other configurations. Securedtek is an unofficial concept, not an authorized company website.
+Replace `bella` with `amgarcia`, `rta`, `suncrest`, or `securedtek` to run the other configurations. Securedtek is an unofficial concept, not an authorized company website.
 
 Open [http://localhost:3000](http://localhost:3000) to view the site. The development server reloads as files change.
 
@@ -59,7 +59,7 @@ Run these checks with the same `SITE_VARIANT` used for the build. `npm run check
 
 ## Customizing a business
 
-The configuration structure is defined by `SiteConfig` in [`types/site.ts`](./types/site.ts). The central registry in [`config/site-registry.ts`](./config/site-registry.ts) maps each `SITE_VARIANT` to its configuration. [`config/active-site.ts`](./config/active-site.ts) validates the build-time value and exports `activeSiteConfig`; both the page and root layout use that same export. The supported variant type is inferred from the registry keys, so adding a registry entry also extends the accepted variants. The Bella configuration is in [`config/site.ts`](./config/site.ts); the fictional Suncrest test configuration is in [`config/suncrest.ts`](./config/suncrest.ts); the RTA prospect configuration is in [`config/rta.ts`](./config/rta.ts); the Securedtek prospect concept is in [`config/securedtek.ts`](./config/securedtek.ts).
+The configuration structure is defined by `SiteConfig` in [`types/site.ts`](./types/site.ts). The central registry in [`config/site-registry.ts`](./config/site-registry.ts) maps each `SITE_VARIANT` to its configuration. [`config/active-site.ts`](./config/active-site.ts) validates the build-time value and exports `activeSiteConfig`; both the page and root layout use that same export. The supported variant type is inferred from the registry keys, so adding a registry entry also extends the accepted variants. The Bella configuration is in [`config/site.ts`](./config/site.ts); AMGarcia Architectural Design Studio is in [`config/amgarcia.ts`](./config/amgarcia.ts); the fictional Suncrest test configuration is in [`config/suncrest.ts`](./config/suncrest.ts); the RTA prospect configuration is in [`config/rta.ts`](./config/rta.ts); the Securedtek prospect concept is in [`config/securedtek.ts`](./config/securedtek.ts).
 
 Edit business content in that business's configuration file, not in the shared landing components. Keep the selected object typed as `SiteConfig`; the configuration uses `satisfies SiteConfig` so TypeScript checks required fields and supported icon keys without duplicating the type.
 
@@ -78,7 +78,7 @@ $env:SITE_VARIANT = "bella"
 npm run dev
 ```
 
-Use `"rta"`, `"suncrest"`, or `"securedtek"` for the other configurations. Securedtek is an unofficial concept; this repository does not establish that a Vercel project or production deployment exists for it. In Bash, set it for a command with `SITE_VARIANT=bella npm run dev`. The same value must be present when running `npm run build`; changing it after a build does not switch the already-built website.
+Use `"amgarcia"`, `"rta"`, `"suncrest"`, or `"securedtek"` for the other configurations. Securedtek is an unofficial concept; this repository does not establish that a Vercel project or production deployment exists for it. In Bash, set it for a command with `SITE_VARIANT=bella npm run dev`. The same value must be present when running `npm run build`; changing it after a build does not switch the already-built website.
 
 Each Vercel project needs its own project-level environment variable, even when multiple projects use this same GitHub repository. In each project's **Settings → Environment Variables**, set `SITE_VARIANT` separately for both **Production** and **Preview** deployments:
 
@@ -91,7 +91,7 @@ This table lists confirmed project settings only. The Securedtek variant has no 
 
 Set the same value for **Development** if that Vercel environment is used. Keep each value scoped to its project; do not use a shared team-level value to select a business, and do not rename this to `NEXT_PUBLIC_SITE_VARIANT`. `SITE_VARIANT` is read by server-side configuration code and is not exposed as a browser environment variable. After changing a value, create a new deployment so the site is rebuilt with it. An unset or unsupported value intentionally fails with an explicit error.
 
-Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm run check:identity` for each project value. For shared changes, repeat the checks for all four variants: `bella`, `rta`, `suncrest`, and `securedtek`.
+Run `npx tsc --noEmit`, `npm run lint`, `npm run build`, and `npm run check:identity` for each project value. For shared changes, repeat the checks for all five variants: `bella`, `amgarcia`, `rta`, `suncrest`, and `securedtek`.
 
 Suncrest remains a demo/template variant and is included in local and CI build validation. This repository does not assume that a Suncrest Vercel project or production domain exists; configure one only if the project owner intends to host the demo.
 
@@ -161,12 +161,12 @@ The app is currently composed in [`app/page.tsx`](./app/page.tsx), global styles
 
 ### Automated variant validation
 
-The GitHub Actions workflow at [`.github/workflows/site-validation.yml`](./.github/workflows/site-validation.yml) runs for pull requests targeting `main` and pushes to `main`. It independently type-checks, lints, builds, and verifies the generated homepage identity for `bella`, `rta`, `suncrest`, and `securedtek`. The workflow validates repository code only; it does not deploy or inspect Vercel project settings.
+The GitHub Actions workflow at [`.github/workflows/site-validation.yml`](./.github/workflows/site-validation.yml) runs for pull requests targeting `main` and pushes to `main`. It independently type-checks, lints, builds, and verifies the generated homepage identity for `bella`, `amgarcia`, `rta`, `suncrest`, and `securedtek`. The workflow validates repository code only; it does not deploy or inspect Vercel project settings.
 
 ## Deployment and safe redeployment
 
 Follow the [Client Website Onboarding guide](./docs/client-onboarding.md) for project setup, Preview review, Production verification, handoff, and outreach. Do not deploy from the CI workflow; confirm the target project's settings and deployment identity with its owner.
 
-All client projects may build the same shared commit independently. Each build uses its own project-scoped `SITE_VARIANT`, so shared code updates can affect all clients' presentation or functionality without changing which client configuration each build selects. The GitHub Actions matrix checks all four configurations, but it does not verify Vercel settings or replace a Preview check in each affected project.
+All client projects may build the same shared commit independently. Each build uses its own project-scoped `SITE_VARIANT`, so shared code updates can affect all clients' presentation or functionality without changing which client configuration each build selects. The GitHub Actions matrix checks all five configurations, but it does not verify Vercel settings or replace a Preview check in each affected project.
 
 `SITE_VARIANT` is required at build time. No other environment variables are currently required by this project. Keep local `.env` files and any future integration secrets out of the repository.

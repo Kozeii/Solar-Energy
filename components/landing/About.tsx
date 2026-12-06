@@ -48,18 +48,40 @@ function SolarEngineeringPhoto({
 
 export default function About({ content }: AboutProps) {
   const image = content.image?.src.trim() ? content.image : undefined;
+  const isBackgroundImage =
+    image !== undefined && content.imagePresentation === "background";
 
   return (
     <section
       id="about"
-      className="section-padding bg-surface"
+      className={
+        isBackgroundImage
+          ? "about-section--background section-padding relative isolate overflow-hidden bg-primary"
+          : "section-padding bg-surface"
+      }
       aria-labelledby="about-heading"
     >
+      {isBackgroundImage && image && (
+        <div
+          aria-hidden="true"
+          className="about-background pointer-events-none absolute inset-0 z-0"
+        >
+          <Image
+            src={image.src}
+            alt=""
+            fill
+            sizes="100vw"
+            className="about-background-image object-cover"
+          />
+        </div>
+      )}
       <div
         className={
-          image
+          image && !isBackgroundImage
             ? "site-container grid items-center gap-12 lg:grid-cols-2 lg:gap-16"
-            : "site-container grid items-center gap-12"
+            : isBackgroundImage
+              ? "site-container relative z-10 grid items-center"
+              : "site-container grid items-center gap-12"
         }
       >
         <div className="min-w-0">
@@ -106,7 +128,7 @@ export default function About({ content }: AboutProps) {
           </Link>
         </div>
 
-        {image && <SolarEngineeringPhoto image={image} />}
+        {image && !isBackgroundImage && <SolarEngineeringPhoto image={image} />}
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import { bellaEnergySolarConfig } from "@/config/site";
+import { amgarciaConfig } from "@/config/amgarcia";
 import { rtaSolarConfig } from "@/config/rta";
 import { securedtekSolarConfig } from "@/config/securedtek";
 import { suncrestSolarSolutionsConfig } from "@/config/suncrest";
@@ -6,6 +7,7 @@ import type { SiteConfig } from "@/types/site";
 
 export const siteRegistry = {
   bella: bellaEnergySolarConfig,
+  amgarcia: amgarciaConfig,
   rta: rtaSolarConfig,
   suncrest: suncrestSolarSolutionsConfig,
   securedtek: securedtekSolarConfig,

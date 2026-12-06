@@ -20,6 +20,7 @@ jobs:
       matrix:
         site_variant:
           - bella
+          - amgarcia
           - rta
           - suncrest
           - securedtek

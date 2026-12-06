@@ -52,7 +52,7 @@ export type SiteContactDetail = {
 
 export type SiteService = {
   title: string;
-  description: string;
+  description?: string;
   icon: ServiceIconKey;
 };
 
@@ -166,6 +166,7 @@ export type SiteConfig = {
     primaryCta: SiteCta;
     secondaryCta: SiteCta;
     image?: SiteImage;
+    backgroundImage?: SiteImage;
   };
   about: {
     eyebrow: string;
@@ -174,6 +175,7 @@ export type SiteConfig = {
     focusHeading: string;
     focusAreas: string[];
     image?: SiteImage;
+    imagePresentation?: "side-by-side" | "background";
     cta: SiteCta;
   };
   services: {
@@ -210,6 +212,7 @@ export type SiteConfig = {
   inquiryForm: {
     heading: string;
     requiredFieldsIntroduction: string;
+    layout?: "single" | "multi-step";
     fields: {
       fullName: { label: string; required: boolean };
       contactNumber: { label: string; required: boolean };
@@ -217,6 +220,11 @@ export type SiteConfig = {
       propertyType: { label: string; optionalLabel: string };
       service: { label: string; optionalLabel: string };
       message: { label: string; optionalLabel: string };
+    };
+    scheduleFields?: {
+      preferredDate: { label: string; optionalLabel: string };
+      preferredTime: { label: string; optionalLabel: string };
+      disclosure: string;
     };
     propertyTypes: {
       placeholder: string;

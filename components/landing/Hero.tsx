@@ -46,17 +46,42 @@ function SolarPhoto({ image }: { image: SiteImage }) {
 }
 
 export default function Hero({ content }: HeroProps) {
-  const image = content.image?.src.trim() ? content.image : undefined;
+  const sideImage = content.image?.src.trim() ? content.image : undefined;
+  const backgroundImage = content.backgroundImage?.src.trim()
+    ? content.backgroundImage
+    : undefined;
 
   return (
     <section
       id="home"
-      className="section-padding"
+      className={
+        backgroundImage
+          ? "section-padding relative isolate overflow-hidden"
+          : "section-padding"
+      }
       aria-labelledby="hero-heading"
     >
+      {backgroundImage && (
+        <>
+          <Image
+            src={backgroundImage.src}
+            alt={backgroundImage.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="hero-background-image object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="hero-background-overlay absolute inset-0 -z-[1]"
+          />
+        </>
+      )}
       <div
         className={
-          image
+          backgroundImage
+            ? "site-container site-container--hero relative z-10 grid min-h-[min(42rem,calc(100svh-5rem))] grid-cols-1 items-center"
+            : sideImage
             ? "site-container site-container--hero grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12 xl:gap-16"
             : "site-container site-container--hero grid grid-cols-1 items-center gap-10"
         }
@@ -98,7 +123,7 @@ export default function Hero({ content }: HeroProps) {
             </Link>
           </div>
         </div>
-        {image && <SolarPhoto image={image} />}
+        {sideImage && !backgroundImage && <SolarPhoto image={sideImage} />}
       </div>
     </section>
   );

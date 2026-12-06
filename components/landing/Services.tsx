@@ -67,9 +67,11 @@ export default function Services({ content }: ServicesProps) {
                   <h3 className="text-title font-semibold text-foreground">
                     {title}
                   </h3>
-                  <p className="mt-3 text-body text-foreground/75">
-                    {description}
-                  </p>
+                  {description && (
+                    <p className="mt-3 text-body text-foreground/75">
+                      {description}
+                    </p>
+                  )}
                 </li>
               );
             })}
