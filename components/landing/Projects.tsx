@@ -1,14 +1,24 @@
-import Image from "next/image";
+import Link from "next/link";
+import ProjectCategoryGallery from "@/components/landing/ProjectCategoryGallery";
+import ProjectGrid from "@/components/landing/ProjectGrid";
 import type { SiteConfig } from "@/types/site";
 
 type ProjectsProps = {
   content: SiteConfig["projects"];
+  showAll?: boolean;
+  interactiveFilters?: boolean;
 };
 
-export default function Projects({ content }: ProjectsProps) {
+export default function Projects({
+  content,
+  showAll = false,
+  interactiveFilters = false,
+}: ProjectsProps) {
   if (!content) {
     return null;
   }
+
+  const projects = showAll ? content.items : content.items.slice(0, 6);
 
   return (
     <section
@@ -38,53 +48,21 @@ export default function Projects({ content }: ProjectsProps) {
           </p>
         )}
 
-        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {content.items.map((project) => {
-            const image = project.image?.src.trim()
-              ? project.image
-              : undefined;
-
-            return (
-              <li key={project.title}>
-                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-primary/10 bg-surface">
-                  {image && (
-                    <figure className="relative aspect-[4/3] overflow-hidden bg-background">
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                        className="object-cover"
-                      />
-                    </figure>
-                  )}
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h3 className="text-lg font-semibold text-foreground">
-                      {project.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-6 text-foreground/80">
-                      {project.description}
-                    </p>
-                    {image?.credit && (
-                      <p className="mt-5 border-t border-primary/10 pt-4 text-xs text-foreground/70">
-                        Photo by{" "}
-                        <a
-                          href={image.credit.sourceUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="underline underline-offset-2"
-                        >
-                          {image.credit.photographer} on{" "}
-                          {image.credit.platform}
-                        </a>
-                      </p>
-                    )}
-                  </div>
-                </article>
-              </li>
-            );
-          })}
-        </ul>
+        {interactiveFilters ? (
+          <ProjectCategoryGallery
+            items={projects}
+            categories={content.categories ?? []}
+          />
+        ) : (
+          <ProjectGrid items={projects} />
+        )}
+        {!showAll && content.listingPath && content.items.length > 6 && (
+          <div className="mt-10 flex justify-center">
+            <Link className="button button-primary" href={content.listingPath}>
+              View All Projects
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

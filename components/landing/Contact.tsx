@@ -1,4 +1,12 @@
-import { Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
+import {
+  Mail,
+  MapPin,
+  Phone,
+  PlaySquare,
+  UsersRound,
+  type LucideIcon,
+} from "lucide-react";
+import BusinessHours from "@/components/landing/BusinessHours";
 import InquiryForm from "@/components/landing/InquiryForm";
 import {
   getContactEmailHref,
@@ -69,11 +77,11 @@ export default function Contact({
     content.email,
   ].some((detail) => detail?.label.trim() && detail.value.trim());
   const socialLinks =
-    content.socialLinks?.flatMap(({ label, href }) => {
+    content.socialLinks?.flatMap(({ label, href, icon }) => {
       const normalizedLabel = label.trim();
       const normalizedHref = normalizeWebContactHref(href);
       return normalizedLabel && normalizedHref
-        ? [{ label: normalizedLabel, href: normalizedHref }]
+        ? [{ label: normalizedLabel, href: normalizedHref, icon }]
         : [];
     }) ?? [];
 
@@ -118,19 +126,46 @@ export default function Contact({
             </div>
           )}
 
+          {content.businessHours && (
+            <BusinessHours schedule={content.businessHours} />
+          )}
+
           {socialLinks.length > 0 && (
             <nav aria-label="Social media" className="mt-6">
               <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                {socialLinks.map(({ label, href }) => (
-                  <li key={href}>
-                    <a
-                      className="text-sm font-medium text-background underline-offset-4 hover:underline"
-                      href={href}
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
+                {socialLinks.map(({ label, href, icon }) => {
+                  const Icon =
+                    icon === "youtube"
+                      ? PlaySquare
+                      : icon === "facebook"
+                        ? UsersRound
+                        : undefined;
+
+                  return (
+                    <li key={href}>
+                      <a
+                        className={`text-sm font-medium text-background underline-offset-4 hover:underline ${
+                          Icon ? "inline-flex items-center gap-2" : ""
+                        }`}
+                        href={href}
+                        target={Icon ? "_blank" : undefined}
+                        rel={Icon ? "noopener noreferrer" : undefined}
+                        aria-label={
+                          Icon ? `${label} (opens in a new tab)` : undefined
+                        }
+                      >
+                        {Icon && (
+                          <Icon
+                            aria-hidden="true"
+                            className="size-4"
+                            focusable="false"
+                          />
+                        )}
+                        {label}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           )}

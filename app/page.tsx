@@ -1,4 +1,6 @@
+import { Fragment } from "react";
 import About from "@/components/landing/About";
+import ClientLogos from "@/components/landing/ClientLogos";
 import SolarPackages from "@/components/landing/SolarPackages";
 import Contact from "@/components/landing/Contact";
 import Footer from "@/components/landing/Footer";
@@ -8,6 +10,7 @@ import Navbar from "@/components/landing/Navbar";
 import Projects from "@/components/landing/Projects";
 import Services from "@/components/landing/Services";
 import { activeSiteConfig } from "@/config/active-site";
+import type { SiteHomepageSection } from "@/types/site";
 
 export default function Home() {
   const config = activeSiteConfig;
@@ -23,6 +26,9 @@ export default function Home() {
   }
   if (config.projects) {
     renderedSectionIds.add("projects");
+  }
+  if (config.clientLogos?.length) {
+    renderedSectionIds.add("client-logos");
   }
 
   const isRenderedSectionHref = (href: string) =>
@@ -43,6 +49,42 @@ export default function Home() {
     isConfiguredPhoneHref(config.navigation.headerCta.href)
     ? config.navigation.headerCta
     : undefined;
+  const defaultSectionOrder: SiteHomepageSection[] = config.solarPackages
+    ? ["solarPackages", "services", "about", "customerJourney", "projects"]
+    : ["services", "about", "projects", "customerJourney"];
+  const sectionOrder = (
+    config.homepageSectionOrder ?? defaultSectionOrder
+  ).filter((section) => {
+    if (section === "clientLogos") {
+      return Boolean(config.clientLogos?.length);
+    }
+    if (section === "solarPackages") {
+      return Boolean(config.solarPackages);
+    }
+    if (section === "projects") {
+      return Boolean(config.projects);
+    }
+    return true;
+  });
+
+  function renderSection(section: SiteHomepageSection) {
+    switch (section) {
+      case "clientLogos":
+        return <ClientLogos logos={config.clientLogos ?? []} />;
+      case "solarPackages":
+        return config.solarPackages ? (
+          <SolarPackages content={config.solarPackages} />
+        ) : null;
+      case "services":
+        return <Services content={config.services} />;
+      case "about":
+        return <About content={config.about} />;
+      case "projects":
+        return <Projects content={config.projects} />;
+      case "customerJourney":
+        return <HowItWorks content={config.customerJourney} />;
+    }
+  }
 
   return (
     <>
@@ -53,22 +95,9 @@ export default function Home() {
       />
       <main id="main-content" tabIndex={-1}>
         <Hero content={config.hero} />
-        {config.solarPackages && (
-          <SolarPackages content={config.solarPackages} />
-        )}
-        <Services content={config.services} />
-        <About content={config.about} />
-        {config.solarPackages ? (
-          <>
-            <HowItWorks content={config.customerJourney} />
-            <Projects content={config.projects} />
-          </>
-        ) : (
-          <>
-            <Projects content={config.projects} />
-            <HowItWorks content={config.customerJourney} />
-          </>
-        )}
+        {sectionOrder.map((section) => (
+          <Fragment key={section}>{renderSection(section)}</Fragment>
+        ))}
         <Contact
           content={config.contact}
           formConfig={config.inquiryForm}

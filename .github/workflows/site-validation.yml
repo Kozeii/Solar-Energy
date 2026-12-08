@@ -24,6 +24,7 @@ jobs:
           - rta
           - suncrest
           - securedtek
+          - tri-silver
     env:
       SITE_VARIANT: ${{ matrix.site_variant }}
     steps:

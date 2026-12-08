@@ -39,10 +39,58 @@ export type SiteCta = {
   href: string;
 };
 
+export type SiteHomepageSection =
+  | "clientLogos"
+  | "solarPackages"
+  | "services"
+  | "about"
+  | "projects"
+  | "customerJourney";
+
 export type SiteNavigationItem = {
   label: string;
   href: string;
 };
+
+export type SiteSocialLink = SiteNavigationItem & {
+  icon?: "facebook" | "youtube";
+};
+
+export type SiteClientLogo = {
+  name: string;
+  image: SiteImage;
+};
+
+export type SiteBusinessHoursRange = {
+  open: string;
+  close: string;
+  confirmation?: "pending";
+};
+
+export type SiteBusinessHoursDay =
+  | SiteBusinessHoursRange
+  | { closed: true };
+
+export type SiteBusinessHours = {
+  timeZone: string;
+  mondayToFriday?: SiteBusinessHoursDay;
+  saturday?: SiteBusinessHoursDay;
+  sunday?: SiteBusinessHoursDay;
+};
+
+export type ProjectCategory =
+  | "BDO"
+  | "Design and Build Services"
+  | "Duro-Last"
+  | "Interior"
+  | "Interior Design Proposals"
+  | "Mechanical Works"
+  | "Proposed Designs"
+  | "Roofing Project"
+  | "Residential"
+  | "Renovation"
+  | "Solar Lighting"
+  | "Commercial";
 
 export type SiteContactDetail = {
   label: string;
@@ -58,9 +106,12 @@ export type SiteService = {
 
 export type ProjectCard = {
   title: string;
-  description: string;
+  description?: string;
   category?: string;
+  categories?: ProjectCategory[];
+  status?: "proposal";
   image?: SiteImage;
+  images?: SiteImage[];
 };
 
 type ProjectGalleryBase = {
@@ -68,6 +119,8 @@ type ProjectGalleryBase = {
   heading: string;
   introduction: string;
   items: ProjectCard[];
+  listingPath?: string;
+  categories?: ProjectCategory[];
 };
 
 export type ProjectGalleryConfig = ProjectGalleryBase &
@@ -152,6 +205,8 @@ export type SiteConfig = {
     };
     designTokens?: SiteDesignTokens;
   };
+  homepageSectionOrder?: SiteHomepageSection[];
+  clientLogos?: SiteClientLogo[];
   navigation: {
     primary: SiteNavigationItem[];
     headerCta: SiteCta;
@@ -207,7 +262,8 @@ export type SiteConfig = {
     location?: SiteContactDetail;
     phone?: SiteContactDetail;
     email?: SiteContactDetail;
-    socialLinks?: SiteNavigationItem[];
+    socialLinks?: SiteSocialLink[];
+    businessHours?: SiteBusinessHours;
   };
   inquiryForm: {
     heading: string;

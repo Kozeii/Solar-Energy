@@ -774,3 +774,188 @@ html[data-site-variant="amgarcia"] .button {
     scroll-behavior: auto;
   }
 }
+
+html[data-site-variant="tri-silver"] {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+html[data-site-variant="tri-silver"] body > header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom-color: color-mix(in srgb, var(--site-primary) 14%, transparent);
+  background-color: var(--site-background);
+  box-shadow: 0 4px 16px -8px
+    color-mix(in srgb, var(--site-primary) 45%, transparent);
+}
+
+html[data-site-variant="tri-silver"] #home {
+  min-height: min(48rem, calc(100svh - 5rem));
+  background-color: var(--site-primary);
+}
+
+html[data-site-variant="tri-silver"] #home .hero-background-image {
+  z-index: -2;
+  object-position: center 55%;
+}
+
+html[data-site-variant="tri-silver"] #home .hero-background-overlay {
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(41, 37, 34, 0.94) 0%,
+      rgba(41, 37, 34, 0.78) 48%,
+      rgba(41, 37, 34, 0.3) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(41, 37, 34, 0.38) 0%,
+      transparent 55%
+    );
+}
+
+html[data-site-variant="tri-silver"] #home .site-container > div:first-child {
+  max-width: 52rem;
+  padding-block: clamp(4rem, 10vh, 8rem);
+}
+
+html[data-site-variant="tri-silver"] #home h1,
+html[data-site-variant="tri-silver"] #home .site-container > div > p:not(:first-child) {
+  color: var(--site-white);
+}
+
+html[data-site-variant="tri-silver"] #home h1 > span {
+  color: var(--site-accent);
+}
+
+html[data-site-variant="tri-silver"] #home .site-container > div > p:first-child {
+  border-color: color-mix(in srgb, var(--site-accent) 70%, transparent);
+  background: color-mix(in srgb, var(--site-background) 96%, transparent);
+  color: var(--site-primary);
+}
+
+html[data-site-variant="tri-silver"] #home .button-primary {
+  border-color: var(--site-accent);
+  background: var(--site-accent);
+  color: var(--site-primary);
+}
+
+html[data-site-variant="tri-silver"] #home .button-primary:hover {
+  background: color-mix(in srgb, var(--site-accent), white 12%);
+}
+
+html[data-site-variant="tri-silver"] #home .button-secondary {
+  border-color: color-mix(in srgb, var(--site-white) 72%, transparent);
+  color: var(--site-white);
+}
+
+html[data-site-variant="tri-silver"] #home .button-secondary:hover {
+  background: color-mix(in srgb, var(--site-white) 12%, transparent);
+}
+
+html[data-site-variant="tri-silver"] #services ul > li {
+  border-top: 2px solid color-mix(in srgb, var(--site-accent) 78%, white);
+  border-radius: var(--site-radius-md);
+  box-shadow: var(--site-shadow-soft);
+}
+
+html[data-site-variant="tri-silver"] #services ul > li > span {
+  border-radius: var(--site-radius-sm);
+  background: color-mix(in srgb, var(--site-accent) 18%, white);
+  color: var(--site-primary);
+}
+
+html[data-site-variant="tri-silver"] #projects .site-container > ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+html[data-site-variant="tri-silver"] #projects article {
+  border-color: color-mix(in srgb, var(--site-primary) 16%, transparent);
+  border-radius: var(--site-radius-md);
+  box-shadow: var(--site-shadow-soft);
+}
+
+html[data-site-variant="tri-silver"] #contact {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--site-primary) 94%, black),
+      var(--site-primary)
+    );
+}
+
+html[data-site-variant="tri-silver"] footer {
+  border-top: 2px solid color-mix(in srgb, var(--site-accent) 75%, transparent);
+}
+
+html[data-site-variant="tri-silver"] .client-logo-carousel {
+  overflow: hidden;
+}
+
+html[data-site-variant="tri-silver"] .client-logo-carousel:focus-visible {
+  outline-color: var(--site-accent);
+}
+
+html[data-site-variant="tri-silver"] .client-logo-track {
+  display: flex;
+  width: max-content;
+  animation: tri-silver-logo-scroll 38s linear infinite;
+}
+
+html[data-site-variant="tri-silver"] .client-logo-carousel:hover .client-logo-track,
+html[data-site-variant="tri-silver"] .client-logo-carousel:focus-within .client-logo-track {
+  animation-play-state: paused;
+}
+
+html[data-site-variant="tri-silver"] .client-logo-item {
+  flex: 0 0 12rem;
+  margin-inline-end: 1rem;
+}
+
+@keyframes tri-silver-logo-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 39.999rem) {
+  html[data-site-variant="tri-silver"] #home .hero-background-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(41, 37, 34, 0.88) 0%,
+        rgba(41, 37, 34, 0.62) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(41, 37, 34, 0.54) 0%,
+        transparent 70%
+      );
+  }
+
+  html[data-site-variant="tri-silver"] .client-logo-item {
+    flex-basis: 10rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-site-variant="tri-silver"] {
+    scroll-behavior: auto;
+  }
+
+  html[data-site-variant="tri-silver"] .client-logo-carousel {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  html[data-site-variant="tri-silver"] .client-logo-track {
+    width: auto;
+    animation: none;
+  }
+
+  html[data-site-variant="tri-silver"] .client-logo-track > li[aria-hidden="true"] {
+    display: none;
+  }
+}

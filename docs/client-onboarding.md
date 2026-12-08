@@ -2,11 +2,11 @@
 
 This guide covers the path from an approved prospect through research, configuration, QA, deployment, and handoff. It applies to the shared Solar-Energy repository; it does not authorize publishing claims, using assets, creating Vercel projects, or contacting a prospect without the appropriate approval.
 
-For framework setup and the complete `SiteConfig` reference, see the [README](../README.md). The source of truth for the configuration shape is [`types/site.ts`](../types/site.ts); the current examples are [`config/site.ts`](../config/site.ts), [`config/amgarcia.ts`](../config/amgarcia.ts), [`config/rta.ts`](../config/rta.ts), [`config/suncrest.ts`](../config/suncrest.ts), and [`config/securedtek.ts`](../config/securedtek.ts). Suncrest is a fictional demo, not a prospect or client. Securedtek is an unofficial concept for prospect outreach, not an authorized company website.
+For framework setup and the complete `SiteConfig` reference, see the [README](../README.md). The source of truth for the configuration shape is [`types/site.ts`](../types/site.ts); the current examples are [`config/site.ts`](../config/site.ts), [`config/amgarcia.ts`](../config/amgarcia.ts), [`config/rta.ts`](../config/rta.ts), [`config/suncrest.ts`](../config/suncrest.ts), [`config/securedtek.ts`](../config/securedtek.ts), and [`config/tri-silver.ts`](../config/tri-silver.ts). Suncrest is a fictional demo, not a prospect or client. Securedtek and Tri-Silver are unofficial concepts, not authorized company websites.
 
 ## What is automated
 
-The GitHub Actions workflow at [`.github/workflows/site-validation.yml`](../.github/workflows/site-validation.yml) runs on pull requests to `main` and pushes to `main`. For `bella`, `amgarcia`, `rta`, `suncrest`, and `securedtek`, it runs TypeScript, lint, a production build, and the [homepage identity checker](../scripts/check-homepage-identity.mjs). These checks catch type/build errors and a mismatch between the selected variant and generated homepage identity.
+The GitHub Actions workflow at [`.github/workflows/site-validation.yml`](../.github/workflows/site-validation.yml) runs on pull requests to `main` and pushes to `main`. For `bella`, `amgarcia`, `rta`, `suncrest`, `securedtek`, and `tri-silver`, it runs TypeScript, lint, a production build, and the [homepage identity checker](../scripts/check-homepage-identity.mjs). These checks catch type/build errors and a mismatch between the selected variant and generated homepage identity.
 
 The workflow does **not** verify research, business claims, consent or image rights, responsive appearance, accessibility in a browser, Vercel settings/domains, deployment identity at a live URL, or client approval. Those remain review tasks.
 
@@ -55,7 +55,7 @@ Omit unverified optional details. Do not present the current preview-only inquir
 
 - Obtain the approved logo files, brand colors, typography guidance, and any usage rules.
 - Confirm the business owns or has permission to use every submitted photo, illustration, icon, logo, and font. Attribution alone does not grant usage rights.
-- Keep client assets separate, for example in `public/clients/<client-slug>/images/`. Do not reuse another client's photography or marks.
+- Keep client assets separate, for example in `public/clients/<client-slug>/images/`. Do not reuse another client's photography or marks. The unofficial Tri-Silver concept's downloaded assets and original URLs are recorded in [`docs/tri-silver-assets.md`](./tri-silver-assets.md).
 - Reference a local file from `SiteImage.src` using its public URL path, for example `/clients/<client-slug>/images/logo-or-photo.webp` (omit the leading `public` directory name).
 - Record the asset source, license/permission, attribution requirements, and approval. Add descriptive alt text; use an empty alt only for decorative imagery.
 - Optimize image dimensions and formats for the intended layout. Do not add an image dependency without a demonstrated need.
@@ -80,9 +80,9 @@ Use a unique, lowercase `SITE_VARIANT` such as `client-slug`; first check that i
 
 ### Select and reuse sections
 
-[`app/page.tsx`](../app/page.tsx) composes the shared Navbar, Hero, Services, About, customer journey, Contact, and Footer. Solar packages and project-gallery content are optional in `SiteConfig`; the shared components handle their absence. Keep navigation and CTA anchors aligned with rendered section IDs.
+[`app/page.tsx`](../app/page.tsx) composes the shared Navbar, Hero, Services, About, customer journey, Contact, and Footer. `homepageSectionOrder` and optional client logos allow a config to reorder homepage sections without embedding a business-specific branch. Solar packages, client logos, and project-gallery content are optional; the shared components handle their absence. The shared project gallery shows at most six homepage entries and provides a `/projects` listing when `projects.listingPath` is configured and there are additional entries. Keep navigation and CTA anchors aligned with rendered section IDs.
 
-Configure existing sections first. If a verified requirement cannot be represented by the current schema, add the smallest reusable type/component change without hardcoding the client's name or identity. A structural shared-component change can affect every site, so validate all registered variants and review their previews.
+Configure existing sections first. Set `projects.listingPath` only when the variant should expose the shared `/projects` route. If a verified requirement cannot be represented by the current schema, add the smallest reusable type/component change without hardcoding the client's name or identity. A structural shared-component change can affect every site, so validate all registered variants and review their previews.
 
 ## 5. Implement responsively and accessibly
 
@@ -140,7 +140,7 @@ Stage only reviewed, intended paths (not `git add .`), review the staged diff, t
 
 ## 7. Create an independent Vercel project
 
-The confirmed production projects are Bella and RTA. The `securedtek` variant is an unofficial concept; this repository does not establish a Securedtek Vercel project or production deployment. A future client should receive a **separate Vercel project** connected to the shared GitHub repository; do not reuse another client's project or change its domains.
+The confirmed production projects are Bella and RTA. The `securedtek` and `tri-silver` variants are unofficial concepts; this repository does not establish Vercel projects or production deployments for them. A future client should receive a **separate Vercel project** connected to the shared GitHub repository; do not reuse another client's project or change its domains.
 
 With the project owner:
 
@@ -160,7 +160,7 @@ The repository does not contain Vercel project IDs/settings, and this workflow c
 - Promote through the same client's project and verify the resulting Production URL and deployment commit. Record the URL, commit, selected variant, and approver in the normal project handoff record.
 - If the wrong identity appears, stop promotion. Check the project's Production/Preview `SITE_VARIANT` and redeploy after correcting it; do not point another client's domain at the deployment.
 
-After a shared-code change, each connected Vercel project may build the same commit independently using its own project-scoped variant. The CI matrix catches configuration build and identity regressions for all five registered variants, but it does not replace a Preview review in each affected project.
+After a shared-code change, each connected Vercel project may build the same commit independently using its own project-scoped variant. The CI matrix catches configuration build and identity regressions for all six registered variants, but it does not replace a Preview review in each affected project.
 
 ## 9. Client handoff and initial outreach
 

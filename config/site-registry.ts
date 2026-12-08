@@ -3,6 +3,7 @@ import { amgarciaConfig } from "@/config/amgarcia";
 import { rtaSolarConfig } from "@/config/rta";
 import { securedtekSolarConfig } from "@/config/securedtek";
 import { suncrestSolarSolutionsConfig } from "@/config/suncrest";
+import { triSilverConfig } from "@/config/tri-silver";
 import type { SiteConfig } from "@/types/site";
 
 export const siteRegistry = {
@@ -11,6 +12,7 @@ export const siteRegistry = {
   rta: rtaSolarConfig,
   suncrest: suncrestSolarSolutionsConfig,
   securedtek: securedtekSolarConfig,
+  "tri-silver": triSilverConfig,
 } satisfies Record<string, SiteConfig>;
 
 export type SiteVariant = keyof typeof siteRegistry;

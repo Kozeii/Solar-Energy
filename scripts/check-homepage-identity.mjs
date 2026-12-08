@@ -7,6 +7,7 @@ const expectedSiteNames = {
   rta: "RTA Aircon & Solar Energy Services",
   suncrest: "Suncrest Solar Solutions",
   securedtek: "Securedtek Solar PH",
+  "tri-silver": "Tri-Silver Builders Inc.",
 };
 
 const variant = process.env.SITE_VARIANT;
