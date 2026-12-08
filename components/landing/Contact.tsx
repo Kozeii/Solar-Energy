@@ -38,17 +38,30 @@ function ContactDetailRow({
     return null;
   }
 
-  const content = href ? (
+  const content = address ? (
+    <address className="mt-1 not-italic text-body text-background/85">
+      {href ? (
+        <a
+          className="underline-offset-4 hover:underline"
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Search Google Maps for ${detail.value} (opens in a new tab)`}
+          title="Open in Google Maps"
+        >
+          {detail.value}
+        </a>
+      ) : (
+        detail.value
+      )}
+    </address>
+  ) : href ? (
     <a
       className="mt-1 text-body text-background/85 underline-offset-4 hover:underline"
       href={href}
     >
       {detail.value}
     </a>
-  ) : address ? (
-    <address className="mt-1 not-italic text-body text-background/85">
-      {detail.value}
-    </address>
   ) : (
     <p className="mt-1 text-body text-background/85">{detail.value}</p>
   );
@@ -111,6 +124,7 @@ export default function Contact({
               <ContactDetailRow
                 address
                 detail={content.location}
+                href={normalizeWebContactHref(content.location?.href)}
                 icon={MapPin}
               />
               <ContactDetailRow
@@ -153,15 +167,17 @@ export default function Contact({
                         aria-label={
                           Icon ? `${label} (opens in a new tab)` : undefined
                         }
+                        title={Icon ? label : undefined}
                       >
-                        {Icon && (
+                        {Icon ? (
                           <Icon
                             aria-hidden="true"
                             className="size-4"
                             focusable="false"
                           />
+                        ) : (
+                          label
                         )}
-                        {label}
                       </a>
                     </li>
                   );

@@ -39,6 +39,7 @@ export default function Footer({
     : undefined;
   const phone = hasContactDetail(contact.phone) ? contact.phone : undefined;
   const email = hasContactDetail(contact.email) ? contact.email : undefined;
+  const locationHref = normalizeWebContactHref(location?.href);
   const socialLinks =
     contact.socialLinks?.flatMap(({ label, href, icon }) => {
       const normalizedLabel = label.trim();
@@ -114,7 +115,20 @@ export default function Footer({
                     aria-hidden="true"
                     className="mt-0.5 size-4 shrink-0 text-accent"
                   />
-                  <span>{formattedLocation}</span>
+                  {locationHref ? (
+                    <a
+                      className="underline-offset-4 hover:underline"
+                      href={locationHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Search Google Maps for ${location.value} (opens in a new tab)`}
+                      title="Open in Google Maps"
+                    >
+                      {formattedLocation}
+                    </a>
+                  ) : (
+                    <span>{formattedLocation}</span>
+                  )}
                 </p>
               )}
               {phone && (
@@ -181,15 +195,17 @@ export default function Footer({
                           aria-label={
                             Icon ? `${label} (opens in a new tab)` : undefined
                           }
+                          title={Icon ? label : undefined}
                         >
-                          {Icon && (
+                          {Icon ? (
                             <Icon
                               aria-hidden="true"
                               className="size-4"
                               focusable="false"
                             />
+                          ) : (
+                            label
                           )}
-                          {label}
                         </a>
                       </li>
                     );

@@ -279,6 +279,7 @@ export const triSilverConfig = {
     location: {
       label: "Location",
       value: "Plaridel, Bulacan",
+      href: "https://www.google.com/maps/search/?api=1&query=Tri-Silver%20Builders%20Inc.%2C%20Plaridel%2C%20Bulacan%2C%20Philippines",
     },
     phone: {
       label: "Phone",
