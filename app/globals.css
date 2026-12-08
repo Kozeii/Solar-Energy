@@ -830,7 +830,8 @@ html[data-site-variant="tri-silver"] #home h1 > span {
   color: var(--site-accent);
 }
 
-html[data-site-variant="tri-silver"] #home .site-container > div > p:first-child {
+html[data-site-variant="tri-silver"] #home .site-container > div > p:first-child,
+html[data-site-variant="tri-silver"] #home .site-container > div > a:first-child {
   border-color: color-mix(in srgb, var(--site-accent) 70%, transparent);
   background: color-mix(in srgb, var(--site-background) 96%, transparent);
   color: var(--site-primary);

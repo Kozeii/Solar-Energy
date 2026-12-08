@@ -153,6 +153,8 @@ export const triSilverConfig = {
     description:
       "Tri-Silver Builders Inc. offers design and build, engineering design, general construction, and the Duro-Last Commercial Roofing System. Based in Plaridel, Bulacan.",
     location: "Plaridel, Bulacan",
+    locationHref:
+      "https://www.google.com/maps/search/?api=1&query=Tri-Silver%20Builders%20Inc.%2C%20Plaridel%2C%20Bulacan%2C%20Philippines",
     primaryCta: {
       label: "Discuss a Project",
       href: "#contact",

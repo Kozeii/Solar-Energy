@@ -50,6 +50,14 @@ export default function Hero({ content }: HeroProps) {
   const backgroundImage = content.backgroundImage?.src.trim()
     ? content.backgroundImage
     : undefined;
+  const locationBadgeClassName =
+    "mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface px-4 py-2 text-sm font-medium text-primary";
+  const locationBadgeContent = (
+    <>
+      <MapPin aria-hidden="true" className="size-4" focusable="false" />
+      {content.location}
+    </>
+  );
 
   return (
     <section
@@ -87,10 +95,20 @@ export default function Hero({ content }: HeroProps) {
         }
       >
         <div className="min-w-0">
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-surface px-4 py-2 text-sm font-medium text-primary">
-            <MapPin aria-hidden="true" className="size-4" focusable="false" />
-            {content.location}
-          </p>
+          {content.locationHref ? (
+            <a
+              className={locationBadgeClassName}
+              href={content.locationHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open Google Maps search for ${content.location} (opens in a new tab)`}
+              title="Open in Google Maps"
+            >
+              {locationBadgeContent}
+            </a>
+          ) : (
+            <p className={locationBadgeClassName}>{locationBadgeContent}</p>
+          )}
           <h1
             id="hero-heading"
             className="w-full max-w-[18ch] text-display font-semibold tracking-tight text-foreground"

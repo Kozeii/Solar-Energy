@@ -2,12 +2,11 @@ import {
   Mail,
   MapPin,
   Phone,
-  PlaySquare,
-  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import BusinessHours from "@/components/landing/BusinessHours";
 import InquiryForm from "@/components/landing/InquiryForm";
+import SocialBrandIcon from "@/components/landing/SocialBrandIcon";
 import {
   getContactEmailHref,
   getContactPhoneHref,
@@ -97,6 +96,7 @@ export default function Contact({
         ? [{ label: normalizedLabel, href: normalizedHref, icon }]
         : [];
     }) ?? [];
+  const hasIconSocialLinks = socialLinks.some(({ icon }) => Boolean(icon));
 
   return (
     <section
@@ -146,35 +146,32 @@ export default function Contact({
 
           {socialLinks.length > 0 && (
             <nav aria-label="Social media" className="mt-6">
-              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              <ul
+                className={
+                  hasIconSocialLinks
+                    ? "flex flex-wrap gap-3"
+                    : "flex flex-wrap gap-x-5 gap-y-2"
+                }
+              >
                 {socialLinks.map(({ label, href, icon }) => {
-                  const Icon =
-                    icon === "youtube"
-                      ? PlaySquare
-                      : icon === "facebook"
-                        ? UsersRound
-                        : undefined;
-
                   return (
                     <li key={href}>
                       <a
-                        className={`text-sm font-medium text-background underline-offset-4 hover:underline ${
-                          Icon ? "inline-flex items-center gap-2" : ""
-                        }`}
-                        href={href}
-                        target={Icon ? "_blank" : undefined}
-                        rel={Icon ? "noopener noreferrer" : undefined}
-                        aria-label={
-                          Icon ? `${label} (opens in a new tab)` : undefined
+                        className={
+                          icon
+                            ? "flex size-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+                            : "text-sm font-medium text-background underline-offset-4 hover:underline"
                         }
-                        title={Icon ? label : undefined}
+                        href={href}
+                        target={icon ? "_blank" : undefined}
+                        rel={icon ? "noopener noreferrer" : undefined}
+                        aria-label={
+                          icon ? `${label} (opens in a new tab)` : undefined
+                        }
+                        title={icon ? label : undefined}
                       >
-                        {Icon ? (
-                          <Icon
-                            aria-hidden="true"
-                            className="size-4"
-                            focusable="false"
-                          />
+                        {icon ? (
+                          <SocialBrandIcon icon={icon} />
                         ) : (
                           label
                         )}

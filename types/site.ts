@@ -218,6 +218,7 @@ export type SiteConfig = {
     };
     description: string;
     location: string;
+    locationHref?: string;
     primaryCta: SiteCta;
     secondaryCta: SiteCta;
     image?: SiteImage;
