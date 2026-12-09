@@ -960,3 +960,81 @@ html[data-site-variant="tri-silver"] .client-logo-item {
     display: none;
   }
 }
+
+html[data-site-variant="green-pasture"] {
+  --green-pasture-hydro-blue: #087F9C;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+html[data-site-variant="green-pasture"] body > header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom-color: color-mix(in srgb, var(--site-primary) 14%, transparent);
+  background-color: var(--site-background);
+}
+
+html[data-site-variant="green-pasture"] #home {
+  background-color: var(--site-primary);
+}
+
+html[data-site-variant="green-pasture"] #home .hero-background-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+html[data-site-variant="green-pasture"] #home .hero-background-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(21, 91, 55, 0.92) 0%,
+      rgba(21, 91, 55, 0.78) 50%,
+      rgba(21, 91, 55, 0.44) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(21, 91, 55, 0.36) 0%,
+      transparent 58%
+    );
+}
+
+html[data-site-variant="green-pasture"] #home h1,
+html[data-site-variant="green-pasture"] #home h1 + p {
+  color: var(--site-background);
+}
+
+html[data-site-variant="green-pasture"] #home h1 > span {
+  color: var(--site-background);
+}
+
+html[data-site-variant="green-pasture"] #home .hero-eyebrow {
+  color: var(--site-background);
+}
+
+html[data-site-variant="green-pasture"] #home .button-primary {
+  border-color: var(--site-background);
+  background: var(--site-background);
+  color: var(--site-primary);
+}
+
+html[data-site-variant="green-pasture"] #home .button-primary:hover {
+  background: color-mix(in srgb, var(--site-background), white 10%);
+}
+
+html[data-site-variant="green-pasture"] #home .button-secondary {
+  border-color: color-mix(in srgb, var(--site-background) 85%, transparent);
+  color: var(--site-background);
+}
+
+html[data-site-variant="green-pasture"] #home .button-secondary:hover {
+  background: color-mix(in srgb, var(--site-background) 12%, transparent);
+}

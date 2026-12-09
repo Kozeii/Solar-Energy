@@ -95,6 +95,11 @@ export default function Hero({ content }: HeroProps) {
         }
       >
         <div className="min-w-0">
+          {content.eyebrow && (
+            <p className="hero-eyebrow mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
+              {content.eyebrow}
+            </p>
+          )}
           {content.locationHref ? (
             <a
               className={locationBadgeClassName}

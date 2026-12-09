@@ -212,6 +212,7 @@ export type SiteConfig = {
     headerCta: SiteCta;
   };
   hero: {
+    eyebrow?: string;
     heading: {
       primary: string;
       accent: string;
